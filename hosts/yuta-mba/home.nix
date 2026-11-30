@@ -15,10 +15,5 @@
       HostName = "192.168.64.4";
       User = "yuta";
     };
-
-    umiusi2 = {
-      HostName = "umiusi2.local";
-      User = "pi";
-    };
   };
 }
