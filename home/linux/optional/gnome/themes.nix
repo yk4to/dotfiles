@@ -2,6 +2,7 @@
   lib,
   config,
   osConfig,
+  mylib,
   ...
 }: let
   # Installed system-wide by the NixOS catppuccin cursors port
@@ -15,6 +16,11 @@ in {
       enable = true;
       colorScheme = "dark";
       gtk4.theme = config.gtk.theme;
+      # macOS 13pt system font in Linux pt
+      font = {
+        name = "Adwaita Sans";
+        size = mylib.display.getLinuxPt 13.0;
+      };
     };
   };
 }

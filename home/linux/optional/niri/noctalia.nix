@@ -86,6 +86,9 @@ in {
           default.path = "${wallpaperDirectory}/checkmate.png";
         };
 
+        # Shell text is 14px; match macOS's 13px
+        accessibility.font_scale = 13.0 / 14.0;
+
         backdrop.enabled = true;
 
         location.address = "Tokyo, Japan";
