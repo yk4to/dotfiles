@@ -18,9 +18,16 @@ in {
     # This option will become deprecated in the future.
     enableDefaultConfig = false;
 
-    # Include Orbstack config on macOS
-    includes = lib.optional isDarwin "~/.orbstack/ssh/config";
+    # Untracked hosts that must stay out of this public repo, plus Orbstack on macOS
+    includes = ["~/.ssh/config.local"] ++ lib.optional isDarwin "~/.orbstack/ssh/config";
 
-    settings = machineSshSettings;
+    settings =
+      machineSshSettings
+      // {
+        # Hosts outside this flake may lack xterm-ghostty terminfo
+        "* ${lib.concatMapStringsSep " " (name: "!${name}") otherMachineNames}" = {
+          SetEnv.TERM = "xterm-256color";
+        };
+      };
   };
 }
