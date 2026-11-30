@@ -6,6 +6,8 @@
   ...
 }: let
   wallpaperDirectory = "${inputs.private-assets}/wallpapers";
+  # Shrinks 14px shell text to macOS's 13px, spacing included
+  uiScale = 13.0 / 14.0;
 in {
   imports = [
     inputs.noctalia.homeModules.default
@@ -86,8 +88,7 @@ in {
           default.path = "${wallpaperDirectory}/checkmate.png";
         };
 
-        # Shell text is 14px; match macOS's 13px
-        accessibility.font_scale = 13.0 / 14.0;
+        accessibility.ui_scale = uiScale;
 
         backdrop.enabled = true;
 
@@ -100,6 +101,10 @@ in {
             # Full-length bar with square corners.
             margin_ends = 0;
             radius = 0;
+
+            # ui_scale skips the bar; thickness is not scaled
+            scale = uiScale;
+            thickness = 32;
 
             start = [
               "launcher"
