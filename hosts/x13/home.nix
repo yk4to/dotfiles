@@ -15,7 +15,6 @@
       };
     };
     linux = {
-      gnome.enable = true;
       niri.enable = true;
       gui-apps.enable = true;
     };
