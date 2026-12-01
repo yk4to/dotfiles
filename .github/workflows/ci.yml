@@ -54,3 +54,36 @@ jobs:
           echo "Runner: ${{ matrix.runner }}"
           uname -a
           nix --version
+
+  # niri is built from the yk4to/niri fork, so it isn't on cache.nixos.org. Build the
+  # exact derivation the hosts use (same nixpkgs and overlay) and push it to Cachix,
+  # so machines download it instead of compiling it after every nixpkgs update.
+  cache-niri:
+    # Pull requests from forks get no secrets.
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    name: Cache niri (x86_64-linux)
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install Nix
+        uses: cachix/install-nix-action@v32
+        with:
+          github_access_token: ${{ secrets.NIX_GITHUB_TOKEN }}
+
+      - name: Set up Cachix
+        uses: cachix/cachix-action@v17
+        with:
+          name: yk4to
+          authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
+
+      # Every host with niri shares this derivation; lucy is just one of them.
+      - name: Build niri
+        run: nix build .#nixosConfigurations.lucy.pkgs.niri --no-link --print-build-logs
