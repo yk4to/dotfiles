@@ -36,6 +36,12 @@
     # Not following nixpkgs, and tracking the `cachix` branch, to hit noctalia.cachix.org.
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
+    # niri with a per-window `scale-factor` rule, built with the nixpkgs recipe.
+    niri-src = {
+      url = "github:yk4to/niri/feat/window-scale-factor";
+      flake = false;
+    };
+
     llm-agents.url = "github:numtide/llm-agents.nix";
 
     mcp-servers-nix = {
