@@ -3,9 +3,17 @@
   lib,
   config,
   pkgs,
+  mylib,
   ...
 }: let
   wallpaperDirectory = "${inputs.private-assets}/wallpapers";
+
+  # Noctalia's built-in sizes (lib/ui/style.h): 14px body text and a 34px bar.
+  noctaliaBodyPx = 14.0;
+  noctaliaBarThickness = 34;
+
+  # Shrinks shell text to macOS's system size, spacing included
+  uiScale = mylib.display.getUiScale noctaliaBodyPx;
 in {
   imports = [
     inputs.noctalia.homeModules.default
@@ -86,6 +94,8 @@ in {
           default.path = "${wallpaperDirectory}/checkmate.png";
         };
 
+        accessibility.ui_scale = uiScale;
+
         backdrop.enabled = true;
 
         location.address = "Tokyo, Japan";
@@ -97,6 +107,10 @@ in {
             # Full-length bar with square corners.
             margin_ends = 0;
             radius = 0;
+
+            # ui_scale skips the bar, so scale it here; thickness is not scaled either
+            scale = uiScale;
+            thickness = mylib.round (noctaliaBarThickness * uiScale);
 
             start = [
               "launcher"

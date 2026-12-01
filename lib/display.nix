@@ -36,13 +36,25 @@ _: let
       + resolution.height * resolution.height
     )
     / inch;
-in {
-  # Linux pt size is 0.75x the macOS reference pt size.
-  getLinuxPt = macPt: macPt * 0.75;
 
+  # macOS lays out 1pt as 1 logical px, while Linux toolkits assume 96 dpi: 1pt = 96 / 72 px.
+  macPxPerPt = 1.0;
+  linuxPxPerPt = 96.0 / 72.0;
+
+  # Linux pt size that renders as large as `macPt` does on macOS.
+  getLinuxPt = macPt: macPt * macPxPerPt / linuxPxPerPt;
+
+  # macOS's system UI text size.
+  macSystemFontPt = 13.0;
+  macSystemFontPx = macSystemFontPt * macPxPerPt;
+
+  # Scale that brings UI designed around `defaultPx` text to macOS's system text size,
+  # shrinking its paddings and icons along with the text.
+  getUiScale = defaultPx: macSystemFontPx / defaultPx;
+in {
   # Niri can take fractional scales directly, so keep the ideal float without rounding.
   getScale = display:
     getPhysicalDpi display / getTargetDpi display;
 
-  inherit getPhysicalDpi getTargetDpi;
+  inherit getLinuxPt getPhysicalDpi getTargetDpi getUiScale;
 }
