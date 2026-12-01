@@ -2,6 +2,7 @@
   lib,
   config,
   osConfig,
+  mylib,
   ...
 }: let
   # Installed system-wide by the NixOS catppuccin cursors port
@@ -15,6 +16,12 @@ in {
       enable = true;
       colorScheme = "dark";
       gtk4.theme = config.gtk.theme;
+      # Keep GTK's own text size: niri scales whole windows down to macOS proportions
+      # instead. Set explicitly so dconf drops any smaller size written earlier.
+      font = {
+        name = "Adwaita Sans";
+        size = mylib.display.gtkDefaultPt;
+      };
     };
   };
 }

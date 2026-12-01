@@ -550,6 +550,23 @@
         "type": "github"
       }
     },
+    "niri-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796089861,
+        "narHash": "sha256-bv8Hun22HLFFT/dKAUB3vvHFhFU3wQxsMyJh/Ws9oaU=",
+        "owner": "yk4to",
+        "repo": "niri",
+        "rev": "0e61eb77eb276c5b39421fb58b50b0d914c6bb0e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yk4to",
+        "ref": "feat/window-scale-factor",
+        "repo": "niri",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -949,6 +966,7 @@
         "lanzaboote": "lanzaboote",
         "llm-agents": "llm-agents",
         "mcp-servers-nix": "mcp-servers-nix",
+        "niri-src": "niri-src",
         "nix-darwin": "nix-darwin",
         "nix-hazkey": "nix-hazkey",
         "nix-homebrew": "nix-homebrew",
