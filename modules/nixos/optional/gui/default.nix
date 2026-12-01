@@ -19,9 +19,6 @@ in {
       xkb.layout = "us";
     };
 
-    # Works without gnome-session since programs.niri pins the default session
-    services.displayManager.gdm.enable = true;
-
     services = {
       gnome.at-spi2-core.enable = true;
       gnome.glib-networking.enable = true;

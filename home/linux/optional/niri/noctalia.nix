@@ -87,6 +87,7 @@ in {
           avatar_path = "${../../../../icon.jpg}";
           # Replaces the polkit-kde agent previously provided by niri-flake.
           polkit_agent = true;
+          greeter_sync.auto_sync = true;
         };
 
         wallpaper = {
