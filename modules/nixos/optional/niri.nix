@@ -27,11 +27,9 @@ in {
     ];
 
     programs.niri.enable = true;
-    # keyring GUI
     programs.seahorse.enable = true;
 
-    # Used by Noctalia: power profile, battery and Bluetooth panels. Enabling
-    # power-profiles-daemon also keeps nixos-hardware from switching laptops to TLP.
+    # For Noctalia. power-profiles-daemon also keeps nixos-hardware from enabling TLP.
     services.power-profiles-daemon.enable = true;
     services.upower.enable = true;
     hardware.bluetooth.enable = true;
