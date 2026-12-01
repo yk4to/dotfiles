@@ -4,6 +4,7 @@
   config,
   inputs,
   isDarwin,
+  mylib,
   ...
 }:
 with lib; let
@@ -97,34 +98,43 @@ in {
       };
 
       profiles.default = {
-        settings = {
-          "browser.newtabpage.activity-stream.showSponsored" = false;
-          "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
-          "extensions.autoDisableScopes" = 0;
-          "zen.welcome-screen.seen" = true;
+        settings =
+          {
+            "browser.newtabpage.activity-stream.showSponsored" = false;
+            "browser.newtabpage.activity-stream.showSponsoredTopSites" = false;
+            "extensions.autoDisableScopes" = 0;
+            "zen.welcome-screen.seen" = true;
 
-          "intl.locale.requested" = "ja,en-US";
+            "intl.locale.requested" = "ja,en-US";
 
-          # underWindowBackground: closest to the native sidebar material.
-          "zen.widget.macos.window-material" = 7;
+            # underWindowBackground: closest to the native sidebar material.
+            "zen.widget.macos.window-material" = 7;
 
-          # Ctrl+Tab opens the recently-used switcher, without unloaded tabs.
-          "browser.ctrlTab.sortByRecentlyUsed" = true;
-          "zen.ctrlTab.show-pending-tabs" = false;
+            # Ctrl+Tab opens the recently-used switcher, without unloaded tabs.
+            "browser.ctrlTab.sortByRecentlyUsed" = true;
+            "zen.ctrlTab.show-pending-tabs" = false;
 
-          # Show the default engine's search suggestions (off by default in Zen).
-          "browser.search.suggest.enabled" = true;
-          # List open tabs (incl. pins) and history above search suggestions.
-          "browser.urlbar.showSearchSuggestionsFirst" = false;
+            # Show the default engine's search suggestions (off by default in Zen).
+            "browser.search.suggest.enabled" = true;
+            # List open tabs (incl. pins) and history above search suggestions.
+            "browser.urlbar.showSearchSuggestionsFirst" = false;
 
-          # Pop playing videos out into Picture-in-Picture when switching tabs.
-          "media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled" = true;
+            # Pop playing videos out into Picture-in-Picture when switching tabs.
+            "media.videocontrols.picture-in-picture.enable-when-switching-tabs.enabled" = true;
 
-          # Nix owns extensions and prefs; Sync carries spaces/pins and browsing data.
-          "services.sync.engine.addons" = false;
-          "services.sync.engine.prefs" = false;
-          "services.sync.engine.spaces" = true;
-        };
+            # Nix owns extensions and prefs; Sync carries spaces/pins and browsing data.
+            "services.sync.engine.addons" = false;
+            "services.sync.engine.prefs" = false;
+            "services.sync.engine.spaces" = true;
+          }
+          // optionalAttrs (!isDarwin) {
+            # The UI takes GTK's 11pt font and isn't scaled by niri like GTK apps are.
+            # Zen divides UI text by this percentage, so dividing by the toolkit scale
+            # (113%) brings it to macOS's system text size.
+            "ui.textScaleFactor" = mylib.round (100 / mylib.display.getToolkitScale mylib.display.gtkDefaultPt);
+            # 0 = None: don't apply that text scale to web content as well.
+            "browser.display.os-zoom-behavior" = 0;
+          };
 
         extensions = {
           force = true;

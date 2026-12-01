@@ -23,6 +23,16 @@ in {
       default = 13.0;
       description = "Reference Mac Ghostty font size in pt.";
     };
+
+    windowScale = mkOption {
+      type = types.float;
+      default = 1.0;
+      description = ''
+        Scale the compositor draws Ghostty windows at (niri's `scale-factor` window rule).
+        The Linux font size is divided by it so terminal text keeps its size, while Ghostty
+        still renders 1:1 to output pixels and stays sharp.
+      '';
+    };
   };
 
   config = mkIf cfg.enable {
@@ -48,7 +58,7 @@ in {
           font-size =
             if isDarwin
             then cfg.fontSizeInPt
-            else mylib.display.getLinuxPt cfg.fontSizeInPt;
+            else mylib.display.getLinuxPt cfg.fontSizeInPt / cfg.windowScale;
 
           macos-titlebar-style = "tabs";
           macos-window-shadow = false;

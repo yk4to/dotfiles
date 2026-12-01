@@ -52,6 +52,14 @@ _: let
   # shrinking its paddings and icons along with the text.
   getUiScale = defaultPx: macSystemFontPx / defaultPx;
 in {
+  # GTK's default UI text size, which Qt also follows through the gtk3 platform theme.
+  # Their paddings and icons are designed around it.
+  gtkDefaultPt = 11.0;
+
+  # getUiScale for a toolkit whose default text is `defaultLinuxPt`.
+  # GTK uses 11pt (14.67px), so its windows get 13 / 14.67 = 0.886.
+  getToolkitScale = defaultLinuxPt: getUiScale (defaultLinuxPt * linuxPxPerPt);
+
   # Niri can take fractional scales directly, so keep the ideal float without rounding.
   getScale = display:
     getPhysicalDpi display / getTargetDpi display;
