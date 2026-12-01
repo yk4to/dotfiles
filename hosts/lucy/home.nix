@@ -15,7 +15,10 @@
       };
     };
     linux = {
-      niri.enable = true;
+      niri = {
+        enable = true;
+        wallpaper = "checkmate.png";
+      };
       gui-apps.enable = true;
     };
   };

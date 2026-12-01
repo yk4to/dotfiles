@@ -14,12 +14,20 @@
 
   # Shrinks shell text to macOS's system size, spacing included
   uiScale = mylib.display.getUiScale noctaliaBodyPx;
+
+  cfg = config.optionalModules.linux.niri;
 in {
   imports = [
     inputs.noctalia.homeModules.default
   ];
 
-  config = lib.mkIf config.optionalModules.linux.niri.enable {
+  options.optionalModules.linux.niri.wallpaper = lib.mkOption {
+    type = lib.types.str;
+    default = "checkmate-empty.png";
+    description = "Default wallpaper, a file name in private-assets' wallpapers directory.";
+  };
+
+  config = lib.mkIf cfg.enable {
     wayland.windowManager.niri.settings = {
       debug = {
         # Allows notification actions and window activation from Noctalia.
@@ -92,7 +100,7 @@ in {
 
         wallpaper = {
           directory = wallpaperDirectory;
-          default.path = "${wallpaperDirectory}/checkmate.png";
+          default.path = "${wallpaperDirectory}/${cfg.wallpaper}";
         };
 
         accessibility.ui_scale = uiScale;
