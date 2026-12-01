@@ -18,6 +18,12 @@ in {
       fcitx5 = {
         waylandFrontend = true;
 
+        # Shift_L is fcitx5's default AltTriggerKeys; it swallows the press, so
+        # Hazkey never sees it and Shift+uppercase can't enter direct input.
+        settings.globalOptions = {
+          "Hotkey/AltTriggerKeys" = {};
+        };
+
         # Preconfigure Hazkey in the Fcitx profile.
         settings.inputMethod = {
           GroupOrder = {
