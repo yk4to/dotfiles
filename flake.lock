@@ -938,11 +938,11 @@
     "private-assets": {
       "flake": false,
       "locked": {
-        "lastModified": 1780736679,
-        "narHash": "sha256-QQAjI61qdM7ekJh5mux9+SHlawmI/CUkERndifOYaC4=",
+        "lastModified": 1796115121,
+        "narHash": "sha256-aEw/7A7hYwo46EfiM/vGPpNIwQpkKHIpgI+ap92anSY=",
         "owner": "yk4to",
         "repo": "private-assets",
-        "rev": "173667b286330de4e59cd604f52f66d39fef912e",
+        "rev": "ee9c9331f72f2fef56abfe077096ce07beb795d8",
         "type": "github"
       },
       "original": {
