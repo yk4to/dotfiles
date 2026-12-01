@@ -3,6 +3,7 @@
   config,
   inputs,
   vars,
+  mylib,
   ...
 }: let
   cursors = config.catppuccin.cursors;
@@ -23,7 +24,11 @@ in {
       enable = true;
       # Noctalia copies its wallpaper, colors and output scales here without a password
       passwordlessSyncUsers = [vars.username];
-      settings.keyboard.layout = config.services.xserver.xkb.layout;
+      settings = {
+        keyboard.layout = config.services.xserver.xkb.layout;
+        # Same cursor size as the session, see mylib.display.cursorSize
+        cursor.size = mylib.display.cursorSize;
+      };
       cursorTheme = {
         package = config.catppuccin.sources.cursors."${cursors.flavor}${lib.toSentenceCase cursors.accent}";
         name = "catppuccin-${cursors.flavor}-${cursors.accent}-cursors";

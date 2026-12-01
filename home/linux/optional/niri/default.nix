@@ -62,7 +62,10 @@ in {
           QT_QPA_PLATFORMTHEME = "gtk3";
         };
 
-        cursor.xcursor-theme = "catppuccin-${cursors.flavor}-${cursors.accent}-cursors";
+        cursor = {
+          xcursor-theme = "catppuccin-${cursors.flavor}-${cursors.accent}-cursors";
+          xcursor-size = mylib.display.cursorSize;
+        };
 
         input.touchpad.tap = {};
 

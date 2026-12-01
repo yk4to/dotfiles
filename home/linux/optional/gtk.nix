@@ -11,7 +11,10 @@ in {
   config = lib.mkIf config.optionalModules.linux.niri.enable {
     # GTK apps read the cursor from here (through the settings portal); niri's own
     # cursor is set in niri/default.nix.
-    dconf.settings."org/gnome/desktop/interface".cursor-theme = "catppuccin-${cursors.flavor}-${cursors.accent}-cursors";
+    dconf.settings."org/gnome/desktop/interface" = {
+      cursor-theme = "catppuccin-${cursors.flavor}-${cursors.accent}-cursors";
+      cursor-size = mylib.display.cursorSize;
+    };
 
     # The icon theme comes from the catppuccin gtk.icon port
     gtk = {
