@@ -10,6 +10,10 @@
   optionalModules.nixos = {
     docker.enable = true;
     gui.enable = true;
+    imeTapToggle = {
+      enable = true;
+      key = "leftalt";
+    };
     niri.enable = true;
     nextdns.enable = true;
     tailscale.enable = true;

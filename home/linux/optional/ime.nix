@@ -22,6 +22,13 @@ in {
         # Hazkey never sees it and Shift+uppercase can't enter direct input.
         settings.globalOptions = {
           "Hotkey/AltTriggerKeys" = {};
+          # Muhenkan is what keyd sends for a modifier tap on hosts that enable
+          # optionalModules.nixos.imeTapToggle.
+          "Hotkey/TriggerKeys" = {
+            "0" = "Control+space";
+            "1" = "Zenkaku_Hankaku";
+            "2" = "Muhenkan";
+          };
         };
 
         # Preconfigure Hazkey in the Fcitx profile.
