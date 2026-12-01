@@ -7,8 +7,6 @@
 with lib; let
   cfg = config.optionalModules.nixos.niri;
 in {
-  imports = [inputs.noctalia.nixosModules.default];
-
   options.optionalModules.nixos.niri = {
     enable = mkEnableOption "Niri window manager";
   };
@@ -30,13 +28,5 @@ in {
 
     programs.niri.enable = true;
     programs.seahorse.enable = true;
-
-    # Only for the services Noctalia uses; Home Manager installs and runs it.
-    # power-profiles-daemon also keeps nixos-hardware from enabling TLP.
-    programs.noctalia = {
-      enable = true;
-      package = null;
-      recommendedServices.enable = true;
-    };
   };
 }
