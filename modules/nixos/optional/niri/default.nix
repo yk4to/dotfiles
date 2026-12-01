@@ -28,5 +28,10 @@ in {
 
     programs.niri.enable = true;
     programs.seahorse.enable = true;
+
+    # Make xdg-open hand links and files to the desktop portal, which launches the handler
+    # from the session with its full PATH. Apps in FHS envs (such as the Claude app, which
+    # also narrows PATH and leaves out /etc/profiles/per-user) can then open them too.
+    xdg.portal.xdgOpenUsePortal = true;
   };
 }
