@@ -7,7 +7,6 @@
       # vscode.enable = true;
     };
     linux = {
-      # gnome.enable = true;
       # gui-apps.enable = true;
     };
   };

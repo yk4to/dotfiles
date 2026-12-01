@@ -4,12 +4,10 @@
   config,
   ...
 }:
-with lib; let
-  guiEnabled = config.optionalModules.linux.gnome.enable || config.optionalModules.linux.niri.enable;
-in {
+with lib; {
   imports = [inputs.nix-hazkey.homeModules.hazkey];
 
-  config = mkIf guiEnabled {
+  config = mkIf config.optionalModules.linux.niri.enable {
     services.hazkey.enable = true;
 
     i18n.inputMethod = {

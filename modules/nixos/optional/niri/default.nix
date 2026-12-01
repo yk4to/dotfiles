@@ -27,7 +27,6 @@ in {
     ];
 
     programs.niri.enable = true;
-    # keyring GUI; GNOME ships it, niri does not
     programs.seahorse.enable = true;
   };
 }

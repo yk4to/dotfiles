@@ -14,6 +14,9 @@
 
         nerd-fonts.jetbrains-mono
 
+        # GTK's UI font (gtk.font in home/linux/optional/gtk.nix)
+        adwaita-fonts
+
         # other fonts
         udev-gothic
         udev-gothic-nf
