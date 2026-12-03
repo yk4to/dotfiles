@@ -178,6 +178,13 @@ in {
       };
     };
 
+    # launch the copied app so the Dock shows one icon
+    home.packages = mkIf pkgs.stdenv.hostPlatform.isDarwin [
+      (hiPrio (pkgs.writeShellScriptBin "code" ''
+        exec "${config.home.homeDirectory}/${config.targets.darwin.copyApps.directory}/Visual Studio Code.app/Contents/Resources/app/bin/code" "$@"
+      ''))
+    ];
+
     home.file.".vscode/argv.json".text = builtins.toJSON (
       {
         enable-crash-reporter = false;
