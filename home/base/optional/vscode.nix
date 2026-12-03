@@ -128,6 +128,7 @@ in {
 
           "workbench.startupEditor" = "none"; # disable welcome page
           "workbench.editor.empty.hint" = "hidden";
+          "workbench.secondarySideBar.defaultVisibility" = "hidden"; # don't auto-open chat
 
           "window.commandCenter" = false; # disable command center on title bar
 
