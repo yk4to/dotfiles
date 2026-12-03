@@ -980,6 +980,7 @@
         "nur": "nur",
         "private-assets": "private-assets",
         "secrets": "secrets",
+        "symbolic-hotkeys": "symbolic-hotkeys",
         "tinycast-tap": "tinycast-tap",
         "zen-browser": "zen-browser"
       }
@@ -1039,6 +1040,26 @@
       "original": {
         "owner": "yk4to",
         "repo": "nix-secrets",
+        "type": "github"
+      }
+    },
+    "symbolic-hotkeys": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796280275,
+        "narHash": "sha256-U+J6ECu6UcqYTY//2GXRFVerZWHI0vqYsp5zVlLYZY8=",
+        "owner": "yk4to",
+        "repo": "symbolic-hotkeys.nix",
+        "rev": "18130274e5cec0b96374e59ff95d7d9393edfda6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yk4to",
+        "repo": "symbolic-hotkeys.nix",
         "type": "github"
       }
     },

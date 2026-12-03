@@ -95,6 +95,11 @@
     };
 
     darwin-custom-icons.url = "github:ryanccn/nix-darwin-custom-icons";
+
+    symbolic-hotkeys = {
+      url = "github:yk4to/symbolic-hotkeys.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: let
