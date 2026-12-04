@@ -21,7 +21,6 @@
     };
     niri = {
       enable = true;
-      # Sunshine needs a logged-in session to stream after a reboot
       autoLogin = true;
     };
     nvidia.enable = true;

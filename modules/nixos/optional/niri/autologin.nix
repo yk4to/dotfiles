@@ -8,7 +8,7 @@
 with lib; let
   cfg = config.optionalModules.nixos.niri;
 
-  # Left in XDG_RUNTIME_DIR by the autologin session, so only that session gets locked
+  # Marks the autologin session, so a manual login isn't locked
   marker = "niri-autologin";
 
   noctalia = config.home-manager.users.${vars.username}.programs.noctalia.package;
@@ -22,7 +22,6 @@ with lib; let
   lockSession = pkgs.writeShellScript "niri-autologin-lock" ''
     rm -f "$XDG_RUNTIME_DIR/${marker}"
 
-    # Noctalia starts alongside this unit, so wait for it to accept commands
     for _ in $(seq 120); do
       if ${noctalia}/bin/noctalia msg session lock; then
         exit 0
@@ -30,7 +29,7 @@ with lib; let
       sleep 0.5
     done
 
-    # Never leave the autologin session unlocked; log out back to the greeter instead
+    # Never leave it unlocked
     echo "Noctalia did not come up, logging out" >&2
     ${niri}/bin/niri msg action quit --skip-confirmation
     exit 1
@@ -41,8 +40,7 @@ in {
   };
 
   config = mkIf (cfg.enable && cfg.autoLogin) {
-    # greetd runs this only once per boot, tracked by /run/greetd.run; logging out shows
-    # the greeter as usual. To log in again remotely, delete that file and restart greetd.
+    # Runs once per boot; to rerun, delete /run/greetd.run and restart greetd
     services.greetd.settings.initial_session = {
       user = vars.username;
       command = "${autologinSession}";
