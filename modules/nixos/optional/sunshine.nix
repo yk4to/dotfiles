@@ -44,6 +44,10 @@ in {
       };
     };
 
+    # The package's modules-load.d asks for uhid (virtual HID devices), but NixOS doesn't
+    # read it from packages
+    boot.kernelModules = ["uhid"];
+
     # Web UI password, with the username from vars.nix
     age.secrets.sunshine-password = {
       file = "${inputs.secrets}/sunshine.age";
