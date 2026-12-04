@@ -19,9 +19,13 @@
       enable = true;
       key = "leftmeta";
     };
-    niri.enable = true;
+    niri = {
+      enable = true;
+      autoLogin = true;
+    };
     nvidia.enable = true;
     openrgb.enable = true;
+    sunshine.enable = true;
     tailscale.enable = true;
   };
 
@@ -30,7 +34,6 @@
   boot.loader = {
     systemd-boot = {
       enable = true;
-      extraInstallCommands = "echo 'default @saved' > /boot/loader/loader.conf";
 
       # Windows lives on a separate SSD with its own ESP, so systemd-boot cannot detect it.
       # Chainload it through the EFI shell instead.
