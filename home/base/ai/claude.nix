@@ -11,7 +11,7 @@ in {
     package = inputs.llm-agents.packages.${system}.claude-code;
     enableMcpIntegration = true;
 
-    # Claude Code and herdr write to settings.json too
+    # Claude Code writes to settings.json too
     mutableSettings = true;
     settings.theme = "custom:${theme}";
   };
