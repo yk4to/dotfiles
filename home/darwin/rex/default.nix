@@ -2,9 +2,11 @@
   config,
   lib,
   pkgs,
+  machines,
+  vars,
   ...
 }: let
-  # Rex Beta is distributed outside Homebrew; the app keeps the server and the CLI here.
+  # Rex is distributed outside Homebrew; the app keeps the server and the CLI here.
   rex = "${config.home.homeDirectory}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex";
   rexSocket = "${config.home.homeDirectory}/Library/Application Support/rex/server.sock";
 
@@ -15,13 +17,27 @@
 
   themeFile = "catppuccin-${config.catppuccin.flavor}.conf";
 
-  # Move REX_BIN_DIR to the front without duplicating it.
-  rexPath = ''
-    if [[ -n "$REX_BIN_DIR" ]]; then
-      path=("$REX_BIN_DIR" ''${path:#$REX_BIN_DIR})
-    fi
-  '';
+  # Linux machines run a personal Rex server (home/linux/rex.nix).
+  linuxHosts = builtins.attrNames (lib.filterAttrs (_: m: lib.hasSuffix "linux" m.system) machines);
 in {
+  # Use the app's CLI so it always matches the app's server.
+  programs.rex.package = null;
+
+  # Declare the Linux hosts on the Mac's server; the icon matches what Add Remote Host… sets.
+  programs.rex.config = lib.mkAfter (lib.concatMapStrings (host: ''
+      rex.host({ label = "${host}", endpoints = { "ssh://${vars.username}@${host}" }, icon = "globe" })
+    '')
+    linuxHosts);
+
+  # Link the app's CLI into the profile so shells outside Rex find it too.
+  home.packages = [
+    (pkgs.runCommand "rex-app-cli" {} ''
+      mkdir -p $out/bin
+      ln -s ${lib.escapeShellArg rex} $out/bin/rex
+      ln -s rex $out/bin/rex-open
+    '')
+  ];
+
   # App settings live in user defaults rather than init.lua.
   targets.darwin.defaults."com.superlogical.rex" = {
     "Workspace.appearance" = "dark";
@@ -50,22 +66,12 @@ in {
     '';
   };
 
-  xdg.configFile."rex/init.lua" = {
-    source = ./init.lua;
-    # Rex does not watch the file; reload a running server without starting a new one.
-    onChange = ''
-      if [ -x "${rex}" ]; then
-        run "${rex}" --autostart=false config reload || true
-      fi
-    '';
-  };
-
-  # Rex prepends REX_BIN_DIR to PATH, but nix-darwin resets PATH on shell start.
-  # Commands Rex starts directly (e.g. `rex split -- claude`) get a non-interactive login
-  # shell's environment, so restore it in .zprofile too; .zshrc puts Homebrew in front later.
-  # ref: https://www.superlogical.com/rex/docs/automate/cli#nix
-  programs.zsh.profileExtra = lib.mkAfter rexPath;
-  programs.zsh.initContent = lib.mkAfter rexPath;
+  # Rex does not watch the file; reload a running server without starting a new one.
+  xdg.configFile."rex/init.lua".onChange = ''
+    if [ -x "${rex}" ]; then
+      run "${rex}" --autostart=false config reload || true
+    fi
+  '';
 
   # Guard written by `rex terminfo setup`: fall back to xterm-256color on hosts without xterm-rex.
   programs.ssh.includes = ["~/.config/rex/ssh_config"];

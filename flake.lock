@@ -952,6 +952,23 @@
         "type": "github"
       }
     },
+    "rex": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796314905,
+        "narHash": "sha256-XsMHbwTwIsvGv53ffvOh1uXjt6u3FiDJWQxrCCQEXO0=",
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/stable/1.0.1.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://pkgs.superlogical.com/rex/nix/stable.tar.gz"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
@@ -979,6 +996,7 @@
         "noctalia": "noctalia",
         "nur": "nur",
         "private-assets": "private-assets",
+        "rex": "rex",
         "secrets": "secrets",
         "symbolic-hotkeys": "symbolic-hotkeys",
         "tinycast-tap": "tinycast-tap",
@@ -1030,11 +1048,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1795514629,
-        "narHash": "sha256-QprNFTg0r4J0Tp2onPWOd0aJk5V8fXshJgDWw2DBnnU=",
+        "lastModified": 1796342754,
+        "narHash": "sha256-IdOqAD5P0PanuyfNbb4/L+lewsDrmirM1PtdUN9TOC0=",
         "owner": "yk4to",
         "repo": "nix-secrets",
-        "rev": "b2cdb603a315bfb777073301dfeb98e7d79ddef8",
+        "rev": "ca3322c50ba7d266d9939bbbc043433dddaae28c",
         "type": "github"
       },
       "original": {

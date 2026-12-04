@@ -100,6 +100,12 @@
       url = "github:yk4to/symbolic-hotkeys.nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Prebuilt Rex from the stable channel.
+    rex = {
+      url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs: let
