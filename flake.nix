@@ -44,6 +44,11 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    catppuccin-claude-code = {
+      url = "github:vishwajitsarnobat/catppuccin-claude-code";
+      flake = false;
+    };
+
     mcp-servers-nix = {
       url = "github:natsukium/mcp-servers-nix";
       inputs.nixpkgs.follows = "nixpkgs";
