@@ -23,6 +23,15 @@ in {
   # Use the app's CLI so it always matches the app's server.
   programs.rex.package = null;
 
+  # Link the app's CLI into the profile so shells outside Rex find it too.
+  home.packages = [
+    (pkgs.runCommand "rex-app-cli" {} ''
+      mkdir -p $out/bin
+      ln -s ${lib.escapeShellArg rex} $out/bin/rex
+      ln -s rex $out/bin/rex-open
+    '')
+  ];
+
   # App settings live in user defaults rather than init.lua.
   targets.darwin.defaults."com.superlogical.rex" = {
     "Workspace.appearance" = "dark";
