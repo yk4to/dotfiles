@@ -6,11 +6,9 @@
 }: let
   theme = "catppuccin-${config.catppuccin.flavor}";
 in {
-  home.packages = [inputs.llm-agents.packages.${system}.claude-code];
-
   programs.claude-code = {
     enable = true;
-    package = null;
+    package = inputs.llm-agents.packages.${system}.claude-code;
     enableMcpIntegration = true;
 
     # Claude Code and herdr write to settings.json too
