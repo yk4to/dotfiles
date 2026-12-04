@@ -114,6 +114,9 @@ in {
             "browser.ctrlTab.sortByRecentlyUsed" = true;
             "zen.ctrlTab.show-pending-tabs" = false;
 
+            # Keep New Little Window (alt+cmd+N) inside Zen; globally it shadows Rex's New Session on Host.
+            "zen.keyboard.global-shortcuts.enabled" = false;
+
             # Show the default engine's search suggestions (off by default in Zen).
             "browser.search.suggest.enabled" = true;
             # List open tabs (incl. pins) and history above search suggestions.
