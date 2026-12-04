@@ -1048,11 +1048,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796342754,
-        "narHash": "sha256-IdOqAD5P0PanuyfNbb4/L+lewsDrmirM1PtdUN9TOC0=",
+        "lastModified": 1796348353,
+        "narHash": "sha256-wPqCkYtiy0v3sbEF1Nq1tct/QCUnYA/Mv3snmEKc+Hg=",
         "owner": "yk4to",
         "repo": "nix-secrets",
-        "rev": "ca3322c50ba7d266d9939bbbc043433dddaae28c",
+        "rev": "ca926ffee396e7d511c536a41981b1730a9d3918",
         "type": "github"
       },
       "original": {
