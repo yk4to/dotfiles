@@ -115,6 +115,22 @@
         "type": "github"
       }
     },
+    "catppuccin-claude-code": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793206601,
+        "narHash": "sha256-uSDJIxh0j3/S/VIhN7ha6mCQTsGt48CC04Fi4tOvzDc=",
+        "owner": "vishwajitsarnobat",
+        "repo": "catppuccin-claude-code",
+        "rev": "8914c42ca99aa51f191354f9950761e851096f63",
+        "type": "github"
+      },
+      "original": {
+        "owner": "vishwajitsarnobat",
+        "repo": "catppuccin-claude-code",
+        "type": "github"
+      }
+    },
     "crane": {
       "locked": {
         "lastModified": 1760924934,
@@ -973,6 +989,7 @@
       "inputs": {
         "agenix": "agenix",
         "catppuccin": "catppuccin",
+        "catppuccin-claude-code": "catppuccin-claude-code",
         "darwin-custom-icons": "darwin-custom-icons",
         "disko": "disko",
         "flake-utils": "flake-utils_2",

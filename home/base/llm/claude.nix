@@ -1,12 +1,15 @@
 {
+  config,
   inputs,
   system,
   ...
-}: {
+}: let
+  theme = "catppuccin-${config.catppuccin.flavor}";
+in {
   home.packages = [inputs.llm-agents.packages.${system}.claude-code];
 
-  # Catppuccin Mocha for Claude Code's own UI, selected with "theme": "custom:catppuccin-mocha"
-  # in ~/.claude/settings.json (not managed here). Vendored from
-  # vishwajitsarnobat/catppuccin-claude-code@8914c42 (MIT, see ./claude-themes/LICENSE).
-  home.file.".claude/themes/catppuccin-mocha.json".source = ./claude-themes/catppuccin-mocha.json;
+  # Catppuccin for Claude Code's own UI, in the flavor set in home/base/catppuccin.nix.
+  # Select it with "theme": "custom:catppuccin-<flavor>" in ~/.claude/settings.json,
+  # which is not managed here, or with /theme.
+  home.file.".claude/themes/${theme}.json".source = "${inputs.catppuccin-claude-code}/themes/${theme}.json";
 }
