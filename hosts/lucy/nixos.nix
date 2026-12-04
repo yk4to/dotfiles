@@ -23,6 +23,7 @@
     nvidia.enable = true;
     openrgb.enable = true;
     tailscale.enable = true;
+    wakeOnLan.enable = true;
   };
 
   # Bootloader.
