@@ -26,7 +26,7 @@ in {
   # Claude Code's MCP integration is delivered through an isolated
   # personal-plugin directory (~/.claude/skills/claude-code-home-manager),
   # so it's safe to manage declaratively without touching settings.json or
-  # the claude-code package installed in home/base/llm.nix.
+  # the claude-code package installed in home/base/llm/claude.nix.
   programs.claude-code = {
     enable = true;
     package = null;
