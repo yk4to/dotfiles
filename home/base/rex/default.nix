@@ -15,7 +15,7 @@ in {
   programs.rex = {
     enable = true;
     # Each server reads its own init.lua, so remote hosts need it too.
-    config = ./init.lua;
+    config = builtins.readFile ./init.lua;
   };
 
   # NixOS and nix-darwin reset PATH, dropping Rex's REX_BIN_DIR; restore it in login shells too.

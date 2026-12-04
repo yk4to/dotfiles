@@ -23,6 +23,12 @@ in {
   # Use the app's CLI so it always matches the app's server.
   programs.rex.package = null;
 
+  # Declare the Linux hosts on the Mac's server; the icon matches what Add Remote Host… sets.
+  programs.rex.config = lib.mkAfter (lib.concatMapStrings (host: ''
+      rex.host({ label = "${host}", endpoints = { "ssh://${vars.username}@${host}" }, icon = "globe" })
+    '')
+    linuxHosts);
+
   # Link the app's CLI into the profile so shells outside Rex find it too.
   home.packages = [
     (pkgs.runCommand "rex-app-cli" {} ''
@@ -75,18 +81,6 @@ in {
       # Rex verifies the ssh guard with ssh, which is not on the activation PATH.
       run env PATH="$PATH:/usr/bin" "${rex}" terminfo setup || true
       run "${rex}" skill setup || true
-    fi
-  '';
-
-  # Hosts go to the Rex home, so other devices following it (e.g. iOS) see them too.
-  # The home keeps them, so let rex start the server if the app is not running.
-  home.activation.rexHosts = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    if [ -x "${rex}" ] && known=$("${rex}" hosts --json 2>/dev/null); then
-      for host in ${lib.escapeShellArgs linuxHosts}; do
-        if ! ${lib.getExe pkgs.jq} -e --arg h "$host" '.hosts[] | select(.host.label == $h)' <<<"$known" >/dev/null; then
-          run "${rex}" hosts add "$host" "ssh://${vars.username}@$host" || true
-        fi
-      done
     fi
   '';
 
