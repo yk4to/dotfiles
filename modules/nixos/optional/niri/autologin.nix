@@ -41,8 +41,8 @@ in {
   };
 
   config = mkIf (cfg.enable && cfg.autoLogin) {
-    # greetd runs this only once after it starts; logging out shows the greeter as usual.
-    # To log in again remotely, restart greetd.
+    # greetd runs this only once per boot, tracked by /run/greetd.run; logging out shows
+    # the greeter as usual. To log in again remotely, delete that file and restart greetd.
     services.greetd.settings.initial_session = {
       user = vars.username;
       command = "${autologinSession}";
