@@ -79,7 +79,7 @@ jobs:
           github_access_token: ${{ secrets.NIX_GITHUB_TOKEN }}
 
       - name: Set up Cachix
-        uses: cachix/cachix-action@v17
+        uses: cachix/cachix-action@v18
         with:
           name: yk4to
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
