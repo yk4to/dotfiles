@@ -2,9 +2,11 @@
   config,
   lib,
   pkgs,
+  machines,
+  vars,
   ...
 }: let
-  # Rex Beta is distributed outside Homebrew; the app keeps the server and the CLI here.
+  # Rex is distributed outside Homebrew; the app keeps the server and the CLI here.
   rex = "${config.home.homeDirectory}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex";
   rexSocket = "${config.home.homeDirectory}/Library/Application Support/rex/server.sock";
 
@@ -15,13 +17,12 @@
 
   themeFile = "catppuccin-${config.catppuccin.flavor}.conf";
 
-  # Move REX_BIN_DIR to the front without duplicating it.
-  rexPath = ''
-    if [[ -n "$REX_BIN_DIR" ]]; then
-      path=("$REX_BIN_DIR" ''${path:#$REX_BIN_DIR})
-    fi
-  '';
+  # Linux machines run a personal Rex server (home/linux/rex.nix).
+  linuxHosts = builtins.attrNames (lib.filterAttrs (_: m: lib.hasSuffix "linux" m.system) machines);
 in {
+  # Use the app's CLI so it always matches the app's server.
+  programs.rex.package = null;
+
   # App settings live in user defaults rather than init.lua.
   targets.darwin.defaults."com.superlogical.rex" = {
     "Workspace.appearance" = "dark";
@@ -50,22 +51,12 @@ in {
     '';
   };
 
-  xdg.configFile."rex/init.lua" = {
-    source = ./init.lua;
-    # Rex does not watch the file; reload a running server without starting a new one.
-    onChange = ''
-      if [ -x "${rex}" ]; then
-        run "${rex}" --autostart=false config reload || true
-      fi
-    '';
-  };
-
-  # Rex prepends REX_BIN_DIR to PATH, but nix-darwin resets PATH on shell start.
-  # Commands Rex starts directly (e.g. `rex split -- claude`) get a non-interactive login
-  # shell's environment, so restore it in .zprofile too; .zshrc puts Homebrew in front later.
-  # ref: https://www.superlogical.com/rex/docs/automate/cli#nix
-  programs.zsh.profileExtra = lib.mkAfter rexPath;
-  programs.zsh.initContent = lib.mkAfter rexPath;
+  # Rex does not watch the file; reload a running server without starting a new one.
+  xdg.configFile."rex/init.lua".onChange = ''
+    if [ -x "${rex}" ]; then
+      run "${rex}" --autostart=false config reload || true
+    fi
+  '';
 
   # Guard written by `rex terminfo setup`: fall back to xterm-256color on hosts without xterm-rex.
   programs.ssh.includes = ["~/.config/rex/ssh_config"];
@@ -75,6 +66,17 @@ in {
       # Rex verifies the ssh guard with ssh, which is not on the activation PATH.
       run env PATH="$PATH:/usr/bin" "${rex}" terminfo setup || true
       run "${rex}" skill setup || true
+    fi
+  '';
+
+  # Hosts go to the Rex home, so other devices following it (e.g. iOS) see them too.
+  home.activation.rexHosts = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    if [ -x "${rex}" ] && known=$("${rex}" --autostart=false hosts --json 2>/dev/null); then
+      for host in ${lib.escapeShellArgs linuxHosts}; do
+        if ! ${lib.getExe pkgs.jq} -e --arg h "$host" '.hosts[] | select(.label == $h)' <<<"$known" >/dev/null; then
+          run "${rex}" --autostart=false hosts add "$host" "ssh://${vars.username}@$host" || true
+        fi
+      done
     fi
   '';
 
