@@ -21,6 +21,7 @@ in {
 
         todoist-electron
 
+        moonlight-qt
         parsec-bin
       ])
       # Official Linux builds, tracked more closely by llm-agents than nixpkgs.

@@ -19,9 +19,14 @@
       enable = true;
       key = "leftmeta";
     };
-    niri.enable = true;
+    niri = {
+      enable = true;
+      # Sunshine needs a logged-in session to stream after a reboot
+      autoLogin = true;
+    };
     nvidia.enable = true;
     openrgb.enable = true;
+    sunshine.enable = true;
     tailscale.enable = true;
   };
 
