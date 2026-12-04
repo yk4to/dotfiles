@@ -23,15 +23,8 @@ in {
     simplemoney = simplemoneyServer;
   };
 
-  # Claude Code's MCP integration is delivered through an isolated
-  # personal-plugin directory (~/.claude/skills/claude-code-home-manager),
-  # so it's safe to manage declaratively without touching settings.json or
-  # the claude-code package installed in home/base/llm/claude.nix.
-  programs.claude-code = {
-    enable = true;
-    package = null;
-    enableMcpIntegration = true;
-  };
+  # Claude Code picks these up through programs.claude-code.enableMcpIntegration
+  # in home/base/llm/claude.nix.
 
   # Home Manager's programs.codex.enableMcpIntegration fully replaces
   # ~/.codex/config.toml with a read-only nix-store symlink, which would
