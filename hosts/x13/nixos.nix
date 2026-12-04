@@ -15,7 +15,6 @@
       key = "leftalt";
     };
     niri.enable = true;
-    nextdns.enable = true;
     tailscale.enable = true;
   };
 
