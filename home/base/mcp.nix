@@ -23,9 +23,6 @@ in {
     simplemoney = simplemoneyServer;
   };
 
-  # Claude Code picks these up through programs.claude-code.enableMcpIntegration
-  # in home/base/llm/claude.nix.
-
   # Home Manager's programs.codex.enableMcpIntegration fully replaces
   # ~/.codex/config.toml with a read-only nix-store symlink, which would
   # wipe the runtime state the Codex app itself maintains there (trusted

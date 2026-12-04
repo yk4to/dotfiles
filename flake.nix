@@ -44,7 +44,6 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
-    # Catppuccin themes for Claude Code's UI; catppuccin/nix has no port for it.
     catppuccin-claude-code = {
       url = "github:vishwajitsarnobat/catppuccin-claude-code";
       flake = false;
