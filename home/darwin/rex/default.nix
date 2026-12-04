@@ -79,11 +79,12 @@ in {
   '';
 
   # Hosts go to the Rex home, so other devices following it (e.g. iOS) see them too.
+  # The home keeps them, so let rex start the server if the app is not running.
   home.activation.rexHosts = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    if [ -x "${rex}" ] && known=$("${rex}" --autostart=false hosts --json 2>/dev/null); then
+    if [ -x "${rex}" ] && known=$("${rex}" hosts --json 2>/dev/null); then
       for host in ${lib.escapeShellArgs linuxHosts}; do
-        if ! ${lib.getExe pkgs.jq} -e --arg h "$host" '.hosts[] | select(.label == $h)' <<<"$known" >/dev/null; then
-          run "${rex}" --autostart=false hosts add "$host" "ssh://${vars.username}@$host" || true
+        if ! ${lib.getExe pkgs.jq} -e --arg h "$host" '.hosts[] | select(.host.label == $h)' <<<"$known" >/dev/null; then
+          run "${rex}" hosts add "$host" "ssh://${vars.username}@$host" || true
         fi
       done
     fi
