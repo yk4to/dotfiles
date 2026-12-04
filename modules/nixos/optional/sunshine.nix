@@ -1,11 +1,21 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
+  vars,
   ...
 }:
 with lib; let
   cfg = config.optionalModules.nixos.sunshine;
+
+  # Sets the Web UI login from the secret before each start. `--creds` only replaces the
+  # login in sunshine_state.json and keeps the paired clients there. An empty config is
+  # enough, since the state file's location doesn't depend on it.
+  setCredentials = pkgs.writeShellScript "sunshine-set-credentials" ''
+    exec ${getExe config.services.sunshine.package} ${pkgs.writeText "empty.conf" ""} \
+      --creds ${vars.username} "$(cat ${config.age.secrets.sunshine-password.path})"
+  '';
 in {
   options.optionalModules.nixos.sunshine = {
     enable = mkEnableOption "Sunshine, a game stream host for Moonlight";
@@ -33,6 +43,15 @@ in {
         encoder = "nvenc";
       };
     };
+
+    # Web UI password, with the username from vars.nix
+    age.secrets.sunshine-password = {
+      file = "${inputs.secrets}/sunshine.age";
+      owner = vars.username;
+      mode = "400";
+    };
+
+    systemd.user.services.sunshine.serviceConfig.ExecStartPre = "${setCredentials}";
 
     # Prebuilt CUDA packages, since cache.nixos.org doesn't carry them
     nix.settings = {
