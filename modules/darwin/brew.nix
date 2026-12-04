@@ -167,7 +167,6 @@
       # Others
       "anki"
       "moonlight"
-      "parsec"
     ];
   };
 
