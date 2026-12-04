@@ -47,6 +47,18 @@
   };
 
   yuta-mba = {
+    # The name it was paired with in Sunshine
+    moonlightName = "MacBook Air";
+    displays = [
+      {
+        resolution = {
+          width = 2560;
+          height = 1664;
+        };
+        inch = 13.6;
+        is_laptop = true;
+      }
+    ];
     system = "aarch64-darwin";
     darwinStateVersion = 5;
     stateVersion = "23.11";

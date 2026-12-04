@@ -515,16 +515,16 @@
     "niri-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796089861,
-        "narHash": "sha256-bv8Hun22HLFFT/dKAUB3vvHFhFU3wQxsMyJh/Ws9oaU=",
+        "lastModified": 1796370772,
+        "narHash": "sha256-SKartxlMoDb7O8jNj4PDUidgkEZQ1boE1hvNxaRaZVM=",
         "owner": "yk4to",
         "repo": "niri",
-        "rev": "0e61eb77eb276c5b39421fb58b50b0d914c6bb0e",
+        "rev": "9d55c4f0aa1dcf6fac2a82a39afd6aeafbbcc3aa",
         "type": "github"
       },
       "original": {
         "owner": "yk4to",
-        "ref": "feat/window-scale-factor",
+        "ref": "feat/virtual-output",
         "repo": "niri",
         "type": "github"
       }

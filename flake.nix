@@ -38,7 +38,7 @@
 
     # niri with a per-window `scale-factor` rule, built with the nixpkgs recipe.
     niri-src = {
-      url = "github:yk4to/niri/feat/window-scale-factor";
+      url = "github:yk4to/niri/feat/virtual-output";
       flake = false;
     };
 
