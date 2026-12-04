@@ -35,7 +35,6 @@
   boot.loader = {
     systemd-boot = {
       enable = true;
-      extraInstallCommands = "echo 'default @saved' > /boot/loader/loader.conf";
 
       # Windows lives on a separate SSD with its own ESP, so systemd-boot cannot detect it.
       # Chainload it through the EFI shell instead.
