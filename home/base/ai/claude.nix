@@ -12,6 +12,9 @@ in {
     enableMcpIntegration = true;
     plugins.codex = "${inputs.codex-plugin-cc}/plugins/codex";
 
+    # Instructions shared with Codex (codex.nix)
+    context = ./AGENTS.md;
+
     # Claude Code writes to settings.json too
     mutableSettings = true;
     settings.theme = "custom:${theme}";
