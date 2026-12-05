@@ -532,7 +532,7 @@
       "flake": false,
       "locked": {
         "lastModified": 1796476281,
-        "narHash": "sha256-JobcDMj6yRAhk3qrPIHM4O9mtm9+TtzImbKG+WlK9C0=",
+        "narHash": "sha256-LhwC5F4KPNorGZ99WJDPwXLlv7Mo+hPrI/D1D8CRw0U=",
         "owner": "yk4to",
         "repo": "niri",
         "rev": "aec97757e9cc4aab83a177b4c5a6848bac41bb9d",
