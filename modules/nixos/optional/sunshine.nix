@@ -29,7 +29,6 @@ in {
       # Reached over Tailscale only
       openFirewall = false;
       settings = {
-        # niri lacks wlr-export-dmabuf, which Sunshine's wlroots capture needs
         capture = "kms";
         encoder = "nvenc";
       };
