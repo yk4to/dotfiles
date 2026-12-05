@@ -44,6 +44,11 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    codex-plugin-cc = {
+      url = "github:openai/codex-plugin-cc";
+      flake = false;
+    };
+
     catppuccin-claude-code = {
       url = "github:vishwajitsarnobat/catppuccin-claude-code";
       flake = false;
