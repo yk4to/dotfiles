@@ -98,7 +98,6 @@ in {
                 open-floating = true;
               };
             }
-            {spawn-at-startup = "${floatZenPip}/bin/niri-float-zen-pip";}
             {
               window-rule = {
                 match._props.app-id = "com.mitchellh.ghostty";
@@ -126,6 +125,22 @@ in {
           # output "eDP-1" { scale 1.304190; }
           ++ map mkNiriDisplayOutput displays;
       };
+    };
+
+    # A service rather than spawn-at-startup, which outlives niri and piles up on every login.
+    systemd.user.services.niri-float-zen-pip = {
+      Unit = {
+        Description = "Float Zen picture-in-picture windows in niri";
+        PartOf = ["graphical-session.target"];
+        After = ["graphical-session.target"];
+        ConditionEnvironment = "NIRI_SOCKET";
+      };
+      Service = {
+        ExecStart = "${floatZenPip}/bin/niri-float-zen-pip";
+        Restart = "on-failure";
+        RestartSec = 1;
+      };
+      Install.WantedBy = ["graphical-session.target"];
     };
   };
 }
