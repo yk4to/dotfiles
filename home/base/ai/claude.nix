@@ -10,6 +10,7 @@ in {
     enable = true;
     package = inputs.llm-agents.packages.${system}.claude-code;
     enableMcpIntegration = true;
+    plugins.codex = "${inputs.codex-plugin-cc}/plugins/codex";
 
     # Claude Code writes to settings.json too
     mutableSettings = true;
