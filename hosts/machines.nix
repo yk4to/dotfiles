@@ -29,6 +29,10 @@
         inch = 27;
       }
     ];
+    wakeOnLan.macs = [
+      "a8:a1:59:3b:67:c9" # enp4s0 (wired, not connected yet)
+      "fc:b3:aa:c2:3c:fb" # wlp5s0 (Wi-Fi)
+    ];
   };
 
   mate = {
