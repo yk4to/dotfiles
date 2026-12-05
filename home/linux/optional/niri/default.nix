@@ -96,6 +96,7 @@ in {
                   title = "^(Picture-in-Picture|ピクチャーインピクチャー)$";
                 };
                 open-floating = true;
+                keep-aspect-ratio = true;
               };
             }
             {spawn-at-startup = "${floatZenPip}/bin/niri-float-zen-pip";}
