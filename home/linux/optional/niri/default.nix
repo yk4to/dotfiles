@@ -93,7 +93,7 @@ in {
               window-rule = {
                 match._props = {
                   app-id = "^zen-beta$";
-                  title = "^Picture-in-Picture$";
+                  title = "^(Picture-in-Picture|ピクチャーインピクチャー)$";
                 };
                 open-floating = true;
               };

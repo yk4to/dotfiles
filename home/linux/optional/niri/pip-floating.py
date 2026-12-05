@@ -10,7 +10,7 @@ RULES = [
         "match": [
             {
                 "app_id": r"^zen-beta$",
-                "title": r"^Picture-in-Picture$",
+                "title": r"^(Picture-in-Picture|ピクチャーインピクチャー)$",
             }
         ],
         "exclude": [],
