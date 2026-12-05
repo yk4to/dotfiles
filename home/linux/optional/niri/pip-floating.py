@@ -2,8 +2,6 @@ import json
 import os
 import re
 import socket
-import time
-import sys
 
 RULES = [
     {
@@ -91,23 +89,8 @@ def run_event_loop():
                 elif "WindowClosed" in event:
                     matched_state.pop(event["WindowClosed"]["id"], None)
 
-    raise RuntimeError("niri event stream ended unexpectedly")
-
-
-def main():
-    if "NIRI_SOCKET" not in os.environ:
-        print("NIRI_SOCKET is not set", file=sys.stderr)
-        return 1
-
-    while True:
-        try:
-            run_event_loop()
-        except KeyboardInterrupt:
-            return 0
-        except Exception as exc:
-            print(f"niri-float-zen-pip: {exc}", file=sys.stderr, flush=True)
-            time.sleep(1)
+    # The stream ends when niri exits; systemd restarts the script on errors.
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    run_event_loop()
