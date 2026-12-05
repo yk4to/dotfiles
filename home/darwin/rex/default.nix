@@ -17,26 +17,24 @@
 
   themeFile = "catppuccin-${config.catppuccin.flavor}.conf";
 
-  # Linux machines run a personal Rex server (home/linux/rex.nix).
+  # Linux machines run a personal Rex server (home/base/rex).
   linuxHosts = builtins.attrNames (lib.filterAttrs (_: m: lib.hasSuffix "linux" m.system) machines);
 in {
-  # Use the app's CLI so it always matches the app's server.
-  programs.rex.package = null;
+  # Use the app's CLI so it always matches the app's server; linking it also puts it on PATH outside Rex.
+  programs.rex.package = pkgs.runCommand "rex-app-cli" {meta.mainProgram = "rex";} ''
+    mkdir -p $out/bin
+    ln -s ${lib.escapeShellArg rex} $out/bin/rex
+    ln -s rex $out/bin/rex-open
+  '';
+  # The link has no terminfo or ssh guard to install; `rex terminfo setup` below installs both.
+  programs.rex.terminfo = false;
+  programs.rex.sshGuard = false;
 
   # Declare the Linux hosts on the Mac's server; the icon matches what Add Remote Host… sets.
   programs.rex.config = lib.mkAfter (lib.concatMapStrings (host: ''
       rex.host({ label = "${host}", endpoints = { "ssh://${vars.username}@${host}" }, icon = "globe" })
     '')
     linuxHosts);
-
-  # Link the app's CLI into the profile so shells outside Rex find it too.
-  home.packages = [
-    (pkgs.runCommand "rex-app-cli" {} ''
-      mkdir -p $out/bin
-      ln -s ${lib.escapeShellArg rex} $out/bin/rex
-      ln -s rex $out/bin/rex-open
-    '')
-  ];
 
   # App settings live in user defaults rather than init.lua.
   targets.darwin.defaults."com.superlogical.rex" = {
@@ -66,21 +64,13 @@ in {
     '';
   };
 
-  # Rex does not watch the file; reload a running server without starting a new one.
-  xdg.configFile."rex/init.lua".onChange = ''
-    if [ -x "${rex}" ]; then
-      run "${rex}" --autostart=false config reload || true
-    fi
-  '';
-
   # Guard written by `rex terminfo setup`: fall back to xterm-256color on hosts without xterm-rex.
   programs.ssh.includes = ["~/.config/rex/ssh_config"];
 
-  home.activation.rexIntegrations = lib.hm.dag.entryAfter ["writeBoundary"] ''
+  home.activation.rexTerminfo = lib.hm.dag.entryAfter ["writeBoundary"] ''
     if [ -x "${rex}" ]; then
       # Rex verifies the ssh guard with ssh, which is not on the activation PATH.
       run env PATH="$PATH:/usr/bin" "${rex}" terminfo setup || true
-      run "${rex}" skill setup || true
     fi
   '';
 
