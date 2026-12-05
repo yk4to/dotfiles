@@ -1,5 +1,7 @@
 {
+  config,
   inputs,
+  isDarwin,
   lib,
   ...
 }: let
@@ -9,6 +11,9 @@
       path=("$REX_BIN_DIR" ''${path:#$REX_BIN_DIR})
     fi
   '';
+
+  # On macOS this is the app's CLI (home/darwin/rex).
+  rex = lib.getExe config.programs.rex.package;
 in {
   imports = [inputs.rex.homeManagerModules.default];
 
@@ -18,8 +23,25 @@ in {
     config = builtins.readFile ./init.lua;
   };
 
+  # Linux machines run a personal Rex server for the Mac and iOS apps to reach over ssh; lingering is in modules/nixos/rex.nix.
+  services.rex.enable = !isDarwin;
+
   # NixOS and nix-darwin reset PATH, dropping Rex's REX_BIN_DIR; restore it in login shells too.
   # ref: https://www.superlogical.com/rex/docs/automate/cli#nix
   programs.zsh.profileExtra = lib.mkAfter rexPath;
   programs.zsh.initContent = lib.mkAfter rexPath;
+
+  # Rex does not watch the file; reload a running server without starting a new one.
+  xdg.configFile."rex/init.lua".onChange = ''
+    if [ -x "${rex}" ]; then
+      run "${rex}" --autostart=false config reload || true
+    fi
+  '';
+
+  # Install Rex's skill and session hooks into the agents found here, such as Claude Code and Codex.
+  home.activation.rexSkill = lib.hm.dag.entryAfter ["writeBoundary"] ''
+    if [ -x "${rex}" ]; then
+      run "${rex}" --autostart=false skill setup || true
+    fi
+  '';
 }
