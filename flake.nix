@@ -36,7 +36,7 @@
     # Not following nixpkgs, and tracking the `cachix` branch, to hit noctalia.cachix.org.
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
-    # niri with the `scale-factor` and `keep-aspect-ratio` window rules, built with the nixpkgs recipe.
+    # niri with extra window rules (see the fork's README), built with the nixpkgs recipe.
     niri-src = {
       url = "github:yk4to/niri/integration";
       flake = false;
