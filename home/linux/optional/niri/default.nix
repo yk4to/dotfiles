@@ -36,6 +36,19 @@ with lib; let
         printf 'window-rule {\n    match app-id=r#"(?i)^(%s)$"#\n    scale-factor 1.0\n}\n' "$ids" >> $out
       fi
     '';
+
+  # A thin focus ring in the flavor's blue, read from Catppuccin's palette at build time for
+  # the same reason. Blue stands out against the pink and purple wallpaper.
+  focusRing =
+    pkgs.runCommand "niri-focus-ring.kdl" {
+      palette = "${config.catppuccin.sources.palette}/palette.json";
+    } ''
+      color=$(${getExe pkgs.jq} -r '.${config.catppuccin.flavor}.colors.blue.hex' $palette)
+      printf 'layout {\n    focus-ring {\n        width 2\n        active-color "%s"\n    }\n}\n' "$color" > $out
+    '';
+
+  # macOS Golden Gate's windows have 20pt corners, drawn with Apple's continuous curve.
+  macWindowCornerRadius = 20;
 in {
   options.optionalModules.linux.niri = {
     enable = mkEnableOption "Niri window manager";
@@ -87,6 +100,13 @@ in {
             }
             {
               window-rule = {
+                geometry-corner-radius = macWindowCornerRadius;
+                geometry-corner-radius-exponent = "continuous";
+                clip-to-geometry = true;
+              };
+            }
+            {
+              window-rule = {
                 match._props = {
                   app-id = "^zen-beta$";
                   title = "^(Picture-in-Picture|ピクチャーインピクチャー)$";
@@ -123,6 +143,7 @@ in {
             # Must follow the rule above to override its scale-factor.
             # Zen's own UI text is set via ui.textScaleFactor instead.
             {include = "${webEngineRule}";}
+            {include = "${focusRing}";}
           ]
           # [{ connector = "eDP-1"; resolution = { width = 1920; height = 1080; }; inch = 13.3; is_laptop = true; }] ->
           # output "eDP-1" { scale 1.304190; }

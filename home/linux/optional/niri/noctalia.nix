@@ -39,15 +39,6 @@ in {
           spawn-at-startup = "noctalia";
         }
         {
-          window-rule = {
-            # Rounded corners for a modern look.
-            geometry-corner-radius = 20.0;
-
-            # Clips window contents to the rounded corner boundaries.
-            clip-to-geometry = true;
-          };
-        }
-        {
           # Floating Noctalia settings window.
           window-rule = {
             match._props.app-id = "^dev\\.noctalia\\.Noctalia$";
