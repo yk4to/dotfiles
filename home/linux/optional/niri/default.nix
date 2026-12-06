@@ -17,10 +17,6 @@ with lib; let
       scale = mylib.display.getScale display;
     };
   };
-  # Floats Zen PiP windows that get their title after opening
-  floatZenPip = pkgs.writers.writePython3Bin "niri-float-zen-pip" {
-    flakeIgnore = ["E501"];
-  } (builtins.readFile ./pip-floating.py);
 
   # GTK and Qt apps are sized around 11pt text, with paddings and icons to match.
   # Scaling their whole windows brings them to macOS proportions at its 13px text.
@@ -97,9 +93,9 @@ in {
                 };
                 open-floating = true;
                 keep-aspect-ratio = true;
+                remember-floating-position = true;
               };
             }
-            {spawn-at-startup = "${floatZenPip}/bin/niri-float-zen-pip";}
             {
               window-rule = {
                 match._props.app-id = "com.mitchellh.ghostty";

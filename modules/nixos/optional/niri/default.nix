@@ -12,7 +12,7 @@ in {
   };
 
   config = mkIf cfg.enable {
-    # The fork adds the `scale-factor` and `keep-aspect-ratio` window rules; nixpkgs' recipe builds it as is.
+    # The fork adds window rules (see its README); nixpkgs' recipe builds it as is.
     # version and cargoHash are pinned to the fork's base release, so a newer niri in
     # nixpkgs doesn't break the build. Update them when the fork is rebased.
     # An overlay also gives the home-manager module the same binary for config checks.
