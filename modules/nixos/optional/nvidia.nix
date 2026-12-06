@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  vars,
   ...
 }:
 with lib; let
@@ -28,6 +29,18 @@ in {
       nvidiaSettings = true;
       package = config.boot.kernelPackages.nvidiaPackages.stable;
     };
+
+    # Hardware video decoding through nvidia-vaapi-driver, which nixpkgs installs with the driver.
+    # ref: https://github.com/elFarto/nvidia-vaapi-driver#environment-variables
+    environment.sessionVariables =
+      {
+        LIBVA_DRIVER_NAME = "nvidia";
+        NVD_BACKEND = "direct";
+      }
+      # Firefox's RDD sandbox blocks the driver's access to /dev/nvidia*.
+      // optionalAttrs config.home-manager.users.${vars.username}.optionalModules.base.zen-browser.enable {
+        MOZ_DISABLE_RDD_SANDBOX = "1";
+      };
 
     # Work around excessive VRAM usage of niri on NVIDIA.
     # ref: https://github.com/YaLTeR/niri/wiki/Nvidia

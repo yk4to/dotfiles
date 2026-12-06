@@ -2,6 +2,7 @@
   pkgs,
   lib,
   config,
+  osConfig,
   inputs,
   isDarwin,
   mylib,
@@ -147,6 +148,15 @@ in {
           // optionalAttrs isDarwin {
             # 12 - 8/2 = 8px: concentric with the 16pt window corners.
             "zen.theme.border-radius" = 12;
+          }
+          // optionalAttrs (osConfig.optionalModules.nixos.nvidia.enable or false) {
+            # Decode video on the GPU through nvidia-vaapi-driver; Firefox blocklists VA-API on NVIDIA.
+            # The environment it needs is set by the nvidia NixOS module.
+            # ref: https://github.com/elFarto/nvidia-vaapi-driver#firefox
+            "media.ffmpeg.vaapi.enabled" = true;
+            "media.hardware-video-decoding.force-enabled" = true;
+            "media.rdd-ffmpeg.enabled" = true;
+            "widget.dmabuf.force-enabled" = true;
           };
 
         extensions = {
