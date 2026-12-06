@@ -92,8 +92,13 @@ in {
                   title = "^(Picture-in-Picture|ピクチャーインピクチャー)$";
                 };
                 open-floating = true;
+                open-focused = false;
+                focus-on-click = false;
                 keep-aspect-ratio = true;
                 remember-floating-position = true;
+                sticky = true;
+                focus-ring.off = {};
+                border.off = {};
               };
             }
             {
