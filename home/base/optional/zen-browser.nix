@@ -140,6 +140,10 @@ in {
             # Zen rounds web content by this minus half the 8px gap around it, so 16 gives 12px:
             # concentric with niri's 20px window corners, 8px further out.
             "zen.theme.border-radius" = 16;
+          }
+          // optionalAttrs isDarwin {
+            # 12 - 8/2 = 8px: concentric with the 16pt window corners.
+            "zen.theme.border-radius" = 12;
           };
 
         extensions = {
