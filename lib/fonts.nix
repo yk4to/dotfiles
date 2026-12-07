@@ -34,7 +34,7 @@
     package = pkgs: pkgs.noto-fonts-color-emoji;
   };
 
-  # GTK's UI font (Linux only).
+  # GTK's UI font (Linux only), also used for Latin-script web pages in Zen.
   ui = {
     name = "Adwaita Sans";
     package = pkgs: pkgs.adwaita-fonts;
