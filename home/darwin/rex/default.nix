@@ -2,8 +2,6 @@
   config,
   lib,
   pkgs,
-  machines,
-  vars,
   ...
 }: let
   # Rex is distributed outside Homebrew; the app keeps the server and the CLI here.
@@ -16,9 +14,6 @@
   } (builtins.readFile ./codex-permissions.py);
 
   themeFile = "catppuccin-${config.catppuccin.flavor}.conf";
-
-  # Linux machines run a personal Rex server (home/base/rex).
-  linuxHosts = builtins.attrNames (lib.filterAttrs (_: m: lib.hasSuffix "linux" m.system) machines);
 in {
   # Use the app's CLI so it always matches the app's server; linking it also puts it on PATH outside Rex.
   programs.rex.package = pkgs.runCommand "rex-app-cli" {meta.mainProgram = "rex";} ''
@@ -29,12 +24,6 @@ in {
   # The link has no terminfo or ssh guard to install; `rex terminfo setup` below installs both.
   programs.rex.terminfo = false;
   programs.rex.sshGuard = false;
-
-  # Declare the Linux hosts on the Mac's server; the icon matches what Add Remote Host… sets.
-  programs.rex.config = lib.mkAfter (lib.concatMapStrings (host: ''
-      rex.host({ label = "${host}", endpoints = { "ssh://${vars.username}@${host}" }, icon = "globe" })
-    '')
-    linuxHosts);
 
   # App settings live in user defaults rather than init.lua.
   targets.darwin.defaults."com.superlogical.rex" = {

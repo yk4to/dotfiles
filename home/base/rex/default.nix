@@ -3,6 +3,8 @@
   inputs,
   isDarwin,
   lib,
+  machines,
+  vars,
   ...
 }: let
   # Move REX_BIN_DIR to the front without duplicating it.
@@ -14,13 +16,21 @@
 
   # On macOS this is the app's CLI (home/darwin/rex).
   rex = lib.getExe config.programs.rex.package;
+
+  # The Mac reaches the Linux servers and they reach it back; the icon matches Add Remote Host….
+  otherPlatformHosts = builtins.attrNames (lib.filterAttrs (_: m: lib.hasSuffix "darwin" m.system != isDarwin) machines);
 in {
   imports = [inputs.rex.homeManagerModules.default];
 
   programs.rex = {
     enable = true;
     # Each server reads its own init.lua, so remote hosts need it too.
-    config = builtins.readFile ./init.lua;
+    config =
+      builtins.readFile ./init.lua
+      + lib.concatMapStrings (host: ''
+        rex.host({ label = "${host}", endpoints = { "ssh://${vars.username}@${host}" }, icon = "globe" })
+      '')
+      otherPlatformHosts;
   };
 
   # Linux machines run a personal Rex server for the Mac and iOS apps to reach over ssh; lingering is in modules/nixos/rex.nix.
