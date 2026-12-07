@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  mylib,
   isDarwin,
   inputs,
   system,
@@ -42,7 +43,7 @@ in {
             devMode = true;
           };
           editor = {
-            fontFamily = "'UDEV Gothic 35NF',SFMono-Regular,Consolas,Liberation Mono,Menlo,Courier,monospace";
+            fontFamily = mylib.fonts.css [mylib.fonts.editor.name "SFMono-Regular" "Consolas" "Liberation Mono" "Menlo" "Courier" "monospace"];
           };
           "thumbnail-list" = {
             showEmoji = true;

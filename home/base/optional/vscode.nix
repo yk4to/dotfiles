@@ -2,6 +2,7 @@
   pkgs,
   config,
   lib,
+  mylib,
   machines,
   otherMachineNames,
   ...
@@ -112,7 +113,7 @@ in {
         ];
 
         userSettings = {
-          "editor.fontFamily" = "'UDEV Gothic 35NF', Menlo, Monaco, 'Courier New', monospace";
+          "editor.fontFamily" = mylib.fonts.css [mylib.fonts.editor.name "Menlo" "Monaco" "Courier New" "monospace"];
           "editor.fontSize" = 14;
           "editor.inlineSuggest.enabled" = true;
           "editor.tabSize" = 2;
@@ -122,7 +123,7 @@ in {
 
           "editor.inlayHints.enabled" = "offUnlessPressed";
 
-          "terminal.integrated.fontFamily" = "'UDEV Gothic 35NF'";
+          "terminal.integrated.fontFamily" = mylib.fonts.css [mylib.fonts.editor.name];
           "terminal.integrated.fontSize" = 13;
           "terminal.integrated.cursorStyle" = "line";
 

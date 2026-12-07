@@ -2,32 +2,22 @@
   pkgs,
   lib,
   config,
+  mylib,
   ...
-}: {
+}: let
+  fonts = mylib.fonts;
+in {
   config = lib.mkIf config.optionalModules.nixos.gui.enable {
     fonts = {
-      packages = with pkgs; [
-        # system fonts
-        noto-fonts-cjk-serif
-        noto-fonts-cjk-sans
-        noto-fonts-color-emoji
-
-        nerd-fonts.jetbrains-mono
-
-        # GTK's UI font (gtk.font in home/linux/optional/gtk.nix)
-        adwaita-fonts
-
-        # other fonts
-        udev-gothic
-        udev-gothic-nf
-      ];
+      # noto-fonts-cjk-sans and -serif carry every regional face, Mono included.
+      packages = fonts.packages pkgs (fonts.terminal ++ [fonts.editor fonts.sans fonts.serif fonts.emoji fonts.ui]);
       fontDir.enable = true;
       fontconfig = {
         defaultFonts = {
-          serif = ["Noto Serif CJK JP" "Noto Color Emoji"];
-          sansSerif = ["Noto Sans CJK JP" "Noto Color Emoji"];
-          monospace = ["JetBrainsMono Nerd Font" "Noto Color Emoji"];
-          emoji = ["Noto Color Emoji"];
+          serif = [fonts.serif.name fonts.emoji.name];
+          sansSerif = [fonts.sans.name fonts.emoji.name];
+          monospace = [fonts.mono.name fonts.emoji.name];
+          emoji = [fonts.emoji.name];
         };
       };
     };

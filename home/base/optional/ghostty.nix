@@ -48,10 +48,7 @@ in {
 
       settings =
         {
-          font-family = [
-            "JetBrainsMono Nerd Font"
-            "UDEV Gothic 35LG"
-          ];
+          font-family = map (font: font.name) mylib.fonts.terminal;
 
           font-thicken = true;
           # On Linux, adjust the font size in pt to match the macOS font size, accounting for differences in DPI scaling.
