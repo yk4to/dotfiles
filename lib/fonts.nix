@@ -19,7 +19,8 @@
     package = pkgs: pkgs.udev-gothic-nf;
   };
 
-  # fontconfig's sans-serif and serif.
+  # fontconfig's sans-serif and serif. Korean and Chinese text gets its own regional face
+  # (the cjk-lang rules in modules/nixos/optional/gui/fonts.nix).
   sans = {
     name = "Noto Sans CJK JP";
     package = pkgs: pkgs.noto-fonts-cjk-sans;
