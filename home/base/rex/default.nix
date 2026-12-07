@@ -18,7 +18,7 @@
   rex = lib.getExe config.programs.rex.package;
 
   # The Mac reaches the Linux servers and they reach it back; the icon matches Add Remote Host….
-  otherPlatformHosts = builtins.attrNames (lib.filterAttrs (_: m: lib.hasSuffix "darwin" m.system != isDarwin) machines);
+  otherPlatformHosts = builtins.attrNames (lib.filterAttrs (_: m: m.platform.isDarwin != isDarwin) machines);
 in {
   imports = [inputs.rex.homeManagerModules.default];
 

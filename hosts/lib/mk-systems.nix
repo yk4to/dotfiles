@@ -10,7 +10,8 @@
     lib.optional (builtins.pathExists path) path;
 
   mkSystem = hostName: {system, ...} @ hostConfig: let
-    isDarwin = lib.strings.hasSuffix "darwin" system;
+    # Picks the imports below, so pkgs.stdenv.hostPlatform can't stand in for it.
+    isDarwin = hostConfig.platform.isDarwin;
     moduleName =
       if isDarwin
       then "darwinModules"

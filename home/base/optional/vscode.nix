@@ -10,13 +10,13 @@ with lib; let
   cfg = config.optionalModules.base.vscode;
   machineRemotePlatforms = genAttrs otherMachineNames (
     name: let
-      machineSystem = machines.${name}.system;
+      inherit (machines.${name}) platform;
     in
-      if hasSuffix "linux" machineSystem
+      if platform.isLinux
       then "linux"
-      else if hasSuffix "darwin" machineSystem
+      else if platform.isDarwin
       then "macOS"
-      else throw "Unsupported VS Code Remote SSH platform for system ${machineSystem}"
+      else throw "Unsupported VS Code Remote SSH platform for system ${platform.system}"
   );
 in {
   options.optionalModules.base.vscode = {
