@@ -123,7 +123,8 @@ in {
 
           "editor.inlayHints.enabled" = "offUnlessPressed";
 
-          "terminal.integrated.fontFamily" = mylib.fonts.css [mylib.fonts.editor.name];
+          # A cell grid like Ghostty's, so the same fonts as there.
+          "terminal.integrated.fontFamily" = mylib.fonts.css (map (font: font.name) mylib.fonts.terminal);
           "terminal.integrated.fontSize" = 13;
           "terminal.integrated.cursorStyle" = "line";
 

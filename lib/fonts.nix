@@ -13,9 +13,9 @@
   };
 
   # Editors place glyphs by their advances rather than on a cell grid, so the 3:5 variant's
-  # 1.0em full width leaves no gap there.
+  # 1.0em full width leaves no gap there. LG keeps JetBrains Mono's ligatures and variants.
   editor = {
-    name = "UDEV Gothic 35NF";
+    name = "UDEV Gothic 35NFLG";
     package = pkgs: pkgs.udev-gothic-nf;
   };
 
