@@ -39,6 +39,7 @@ in {
           "/Applications/Slack.app"
           (hmApp "Visual Studio Code")
           "/Applications/Ghostty.app"
+          "/Applications/Rex.app"
           "/Applications/CotEditor.app"
           "/Applications/Notion.app"
         ];
