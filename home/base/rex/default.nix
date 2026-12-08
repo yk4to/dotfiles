@@ -51,7 +51,7 @@ in {
   # Install Rex's skill and session hooks into the agents found here, such as Claude Code and Codex.
   home.activation.rexSkill = lib.hm.dag.entryAfter ["writeBoundary"] ''
     if [ -x "${rex}" ]; then
-      run "${rex}" --autostart=false skill setup || true
+      run "${rex}" --autostart=false skill setup --session-naming || true
     fi
   '';
 }
