@@ -14,7 +14,7 @@
     text = ''
       # Name the account after its config directory, such as univ for ~/.claude-univ.
       account=""
-      if [ -n "''${CLAUDE_CONFIG_DIR:-}" ]; then
+      if [ -n "''${CLAUDE_CONFIG_DIR:-}" ] && [ "$(basename "$CLAUDE_CONFIG_DIR")" != .claude ]; then
         account=$(basename "$CLAUDE_CONFIG_DIR")
         account=''${account#.claude-}
       fi

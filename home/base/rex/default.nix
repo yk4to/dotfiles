@@ -48,8 +48,7 @@ in {
     fi
   '';
 
-  # Install Rex's skill and session hooks into the agents found here, such as Claude Code and Codex,
-  # and have them name the session after their task.
+  # Install Rex's skill and session hooks into the agents found here, such as Claude Code and Codex.
   home.activation.rexSkill = lib.hm.dag.entryAfter ["writeBoundary"] ''
     if [ -x "${rex}" ]; then
       run "${rex}" --autostart=false skill setup --session-naming || true
