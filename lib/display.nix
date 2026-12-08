@@ -48,25 +48,19 @@
   macSystemFontPt = 13.0;
   macSystemFontPx = macSystemFontPt * macPxPerPt;
 
-  # Scale that brings UI designed around `defaultPx` text to macOS's system text size,
-  # shrinking its paddings and icons along with the text.
+  # Scale that brings `defaultPx` text to macOS's system text size.
   getUiScale = defaultPx: macSystemFontPx / defaultPx;
 
-  # GTK's default UI text size, which Qt also follows through the gtk3 platform theme.
-  # Their paddings and icons are designed around it.
+  # GTK's default UI text size, also followed by Qt via the gtk3 platform theme.
   gtkDefaultPt = 11.0;
 
-  # getUiScale for a toolkit whose default text is `defaultLinuxPt`.
-  # GTK uses 11pt (14.67px), so its windows get 13 / 14.67 = 0.886.
+  # getUiScale for a toolkit's default pt size (GTK: 13 / 14.67px = 0.886).
   getToolkitScale = defaultLinuxPt: getUiScale (defaultLinuxPt * linuxPxPerPt);
 
   # Xcursor's default size, which GTK desktops pair with their 11pt text.
   xcursorDefaultSize = 24;
 in {
-  # The cursor isn't scaled with app windows, so shrink it by the same toolkit scale to
-  # keep the size it was designed to have next to the UI: 24 * 0.886 = 21.
-  # Cursor themes ship images in steps (catppuccin: every 6px), and niri loads the one
-  # nearest to size * ceil(output scale), so 21 picks the 42px image at scale 1.5.
+  # Shrink the cursor along with app windows: 24 * 0.886 = 21.
   cursorSize = round (xcursorDefaultSize * getToolkitScale gtkDefaultPt);
 
   # Niri can take fractional scales directly, so keep the ideal float without rounding.

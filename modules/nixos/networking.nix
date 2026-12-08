@@ -13,7 +13,6 @@ in {
       users.users.${vars.username}.extraGroups = ["networkmanager"];
     })
     {
-      # Enable mDNS
       services.avahi = {
         enable = true;
         nssmdns4 = true;

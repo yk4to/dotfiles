@@ -11,9 +11,7 @@ in {
   };
 
   config = mkIf cfg.enable {
-    # Runs the OpenRGB SDK server as root, so that it can access SMBus (RAM)
-    # and GPU I2C buses. The GUI connects to it as a client.
-    # `motherboard` is inferred from the CPU microcode setting (amd -> i2c-piix4).
+    # Runs the SDK server as root for SMBus/I2C access; the GUI connects as a client.
     services.hardware.openrgb.enable = true;
   };
 }

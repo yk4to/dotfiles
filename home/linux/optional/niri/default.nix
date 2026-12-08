@@ -18,14 +18,10 @@ with lib; let
     };
   };
 
-  # GTK and Qt apps are sized around 11pt text, with paddings and icons to match.
-  # Scaling their whole windows brings them to macOS proportions at its 13px text.
+  # Shrinks GTK/Qt windows built around 11pt text to macOS proportions.
   toolkitScale = mylib.display.getToolkitScale mylib.display.gtkDefaultPt;
 
-  # Web UIs (Electron, Chromium, Gecko) are already sized in CSS px like on macOS, and
-  # scaling would shrink page content too, so they keep their size. They are detected
-  # from the installed apps at build time (no import-from-derivation), and the rule is
-  # pulled into the config with `include`.
+  # Web-engine apps are already sized like on macOS; detected at build time to avoid IFD.
   webEngineRule =
     pkgs.runCommand "niri-web-engine-rule.kdl" {
       profiles = [config.home.path osConfig.system.path];
@@ -37,8 +33,7 @@ with lib; let
       fi
     '';
 
-  # A thin focus ring in the flavor's blue, read from Catppuccin's palette at build time for
-  # the same reason. Blue stands out against the pink and purple wallpaper.
+  # Focus ring in the flavor's blue, read from the palette at build time.
   focusRing =
     pkgs.runCommand "niri-focus-ring.kdl" {
       palette = "${config.catppuccin.sources.palette}/palette.json";
@@ -47,7 +42,7 @@ with lib; let
       printf 'layout {\n    focus-ring {\n        width 2\n        active-color "%s"\n    }\n}\n' "$color" > $out
     '';
 
-  # macOS Golden Gate's windows have 20pt corners, drawn with Apple's continuous curve.
+  # macOS Golden Gate's window corners.
   macWindowCornerRadius = 20;
 in {
   options.optionalModules.linux.niri = {
@@ -55,7 +50,7 @@ in {
   };
 
   config = mkIf cfg.enable {
-    # Ghostty is scaled by toolkitScale too (rule below); enlarge its font to cancel that out.
+    # Enlarge Ghostty's font to cancel out toolkitScale.
     optionalModules.base.ghostty.windowScale = toolkitScale;
 
     wayland.windowManager.niri = {
@@ -128,8 +123,6 @@ in {
               };
             }
             {
-              # Shrink whole windows to macOS proportions, not just their text: GTK and Qt
-              # apps keep their 11pt text, which lands at 13px, and their paddings shrink too.
               window-rule = {
                 _children = [
                   # Remote desktop video would be resampled.
@@ -141,7 +134,6 @@ in {
               };
             }
             # Must follow the rule above to override its scale-factor.
-            # Zen's own UI text is set via ui.textScaleFactor instead.
             {include = "${webEngineRule}";}
             {include = "${focusRing}";}
           ]

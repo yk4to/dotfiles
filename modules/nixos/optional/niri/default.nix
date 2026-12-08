@@ -12,10 +12,7 @@ in {
   };
 
   config = mkIf cfg.enable {
-    # The fork adds window rules (see its README); nixpkgs' recipe builds it as is.
-    # version and cargoHash are pinned to the fork's base release, so a newer niri in
-    # nixpkgs doesn't break the build. Update them when the fork is rebased.
-    # An overlay also gives the home-manager module the same binary for config checks.
+    # Fork with extra window rules; update version and cargoHash when it is rebased.
     nixpkgs.overlays = [
       (_: prev: {
         niri = prev.niri.overrideAttrs {
@@ -29,9 +26,7 @@ in {
     programs.niri.enable = true;
     programs.seahorse.enable = true;
 
-    # Make xdg-open hand links and files to the desktop portal, which launches the handler
-    # from the session with its full PATH. Apps in FHS envs (such as the Claude app, which
-    # also narrows PATH and leaves out /etc/profiles/per-user) can then open them too.
+    # Lets apps in FHS envs with a narrowed PATH (e.g. Claude) open links.
     xdg.portal.xdgOpenUsePortal = true;
   };
 }

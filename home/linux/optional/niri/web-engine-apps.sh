@@ -1,11 +1,4 @@
-# Prints the app IDs of installed apps built on a web engine (Electron, Chromium or
-# Gecko), one per line, from the .desktop files in the given profiles.
-#
-# An app counts when the package of its Exec program, or of a program its wrapper
-# scripts launch, ships the engine's resource bundle: resources.pak for
-# Chromium/Electron, omni.ja for Gecko. Their UI is laid out in CSS px like on macOS,
-# so niri should not scale it.
-#
+# Prints app IDs of Electron/Chromium/Gecko apps (resources.pak or omni.ja) in the profiles.
 # usage: web-engine-apps.sh PROFILE...
 
 set -euo pipefail
@@ -49,8 +42,7 @@ is_web_engine() {
   path=$(realpath -e -- "$1" 2>/dev/null) || return 1
   package_has_web_engine "$path" && return 0
 
-  # Wrapper scripts name what they launch by store path: a program, or for AppImages
-  # an extracted directory.
+  # Follow store paths in wrapper scripts (programs, or AppImage directories).
   ((depth < max_depth)) || return 1
   [[ $(head -c 2 -- "$path") == '#!' ]] || return 1
   while read -r target; do

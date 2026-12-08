@@ -4,9 +4,7 @@
   pkgs,
   ...
 }: let
-  # Reports sudo's password prompt to the terminal with OSC 7501 (program status),
-  # so terminals that support it (Rex, iTerm2, ...) show it as waiting for auth,
-  # and clears it once authentication ends.
+  # Report sudo's password prompt to the terminal via OSC 7501 (program status).
   # ref: https://www.superlogical.com/rex/docs/build/program-status
   programStatus = pkgs.writeShellScript "sudo-program-status" ''
     case "$1" in
@@ -23,8 +21,7 @@
       *) tty="/dev/$(${pkgs.procps}/bin/ps -o tty= -p "$PPID")"; tty="''${tty// /}" ;;
     esac
 
-    # Any terminal emulator (local or over ssh) is a pseudo-terminal; this skips only the
-    # Linux virtual console and serial lines, where no terminal app would read it
+    # Skip the virtual console and serial lines
     case "$tty" in
       /dev/pts/[0-9]*) [ -w "$tty" ] && printf "$seq" > "$tty" ;;
     esac

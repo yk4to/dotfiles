@@ -35,8 +35,7 @@
     systemd-boot = {
       enable = true;
 
-      # Windows lives on a separate SSD with its own ESP, so systemd-boot cannot detect it.
-      # Chainload it through the EFI shell instead.
+      # Windows is on another ESP, so chainload it through the EFI shell.
       # TODO: After installation, boot "EFI Shell", run `map -c` and find the handle
       #   whose `ls <handle>:\EFI` shows `Microsoft`, then uncomment the entry below.
       # ref: https://wiki.nixos.org/wiki/Dual_Booting_NixOS_and_Windows
@@ -50,13 +49,11 @@
     efi.canTouchEfiVariables = true;
   };
 
-  # Enable graphical splash screen
   boot.plymouth.enable = true;
 
-  # Enable CUPS to print documents.
   services.printing.enable = true;
 
-  # set hardware clock in local time to prevent Windows clock from going wrong
+  # Keep Windows' clock right when dual-booting
   time.hardwareClockInLocalTime = true;
 
   # Run unpatched dynamic binaries such as VS Code Remote-SSH server.

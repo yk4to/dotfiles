@@ -72,9 +72,6 @@ in {
     enable = mkEnableOption "Zen Browser";
   };
 
-  # Ownership is split so nothing is managed twice:
-  # - Nix: policies, prefs, extensions, containers (same on every machine).
-  # - Zen Sync: spaces, pins, essentials, folders, bookmarks, history.
   config = mkIf cfg.enable {
     programs.zen-browser = {
       enable = true;
@@ -132,17 +129,13 @@ in {
             "services.sync.engine.spaces" = true;
           }
           // optionalAttrs (!isDarwin) {
-            # The UI takes GTK's 11pt font and isn't scaled by niri like GTK apps are.
-            # Zen divides UI text by this percentage, so dividing by the toolkit scale
-            # (113%) brings it to macOS's system text size.
+            # niri doesn't scale Zen, so shrink its GTK-sized UI text instead.
             "ui.textScaleFactor" = mylib.round (100 / mylib.display.getToolkitScale mylib.display.gtkDefaultPt);
-            # 0 = None: don't apply that text scale to web content as well.
+            # Don't apply that text scale to web content.
             "browser.display.os-zoom-behavior" = 0;
-            # Latin-script pages get the UI font, as macOS gives them Helvetica. CJK pages
-            # keep fontconfig's sans-serif, whose taller line height suits Japanese text.
+            # Latin-script pages get the UI font, like Helvetica on macOS.
             "font.name.sans-serif.x-western" = mylib.fonts.ui.name;
-            # Zen rounds web content by this minus half the 8px gap around it, so 16 gives 12px:
-            # concentric with niri's 20px window corners, 8px further out.
+            # 16 - 8/2 = 12px: concentric with niri's 20px window corners.
             "zen.theme.border-radius" = 16;
 
             "zen.view.experimental-no-window-controls" = true;
@@ -153,8 +146,7 @@ in {
             "zen.theme.border-radius" = 12;
           }
           // optionalAttrs (osConfig.optionalModules.nixos.nvidia.enable or false) {
-            # Decode video on the GPU through nvidia-vaapi-driver; Firefox blocklists VA-API on NVIDIA.
-            # The environment it needs is set by the nvidia NixOS module.
+            # Firefox blocklists VA-API on NVIDIA; env vars are set in the nvidia NixOS module.
             # ref: https://github.com/elFarto/nvidia-vaapi-driver#firefox
             "media.ffmpeg.vaapi.enabled" = true;
             "media.hardware-video-decoding.force-enabled" = true;
@@ -182,8 +174,7 @@ in {
             ++ optional isDarwin icloud-passwords;
         };
 
-        # Spaces refer to containers by id, and Sync does not carry containers,
-        # so they are declared here to keep the ids identical across machines.
+        # Sync doesn't carry containers, so keep their ids (used by spaces) identical here.
         containersForce = true;
         containers = {
           Work = {

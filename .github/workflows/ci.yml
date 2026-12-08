@@ -55,9 +55,7 @@ jobs:
           uname -a
           nix --version
 
-  # niri is built from the yk4to/niri fork, so it isn't on cache.nixos.org. Build the
-  # exact derivation the hosts use (same nixpkgs and overlay) and push it to Cachix,
-  # so machines download it instead of compiling it after every nixpkgs update.
+  # The niri fork isn't on cache.nixos.org, so push the hosts' build to Cachix.
   cache-niri:
     # Pull requests from forks get no secrets.
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
