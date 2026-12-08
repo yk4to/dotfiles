@@ -7,24 +7,10 @@
 }: let
   fonts = mylib.fonts;
 
-  # fontconfig's 65-nonlatin.conf lists Noto CJK KR early, as its Hangul font, and since it
-  # covers Han too, Japanese text fell back to Korean glyph forms. Put the face for the text's
-  # language in front of it: Japanese, unless the text is tagged Korean or Chinese.
-  #
-  # sans-serif and serif already start with the Japanese face (defaultFonts below), so a
-  # tagged language goes in front of that as well, with its binding, to outrank it. Other
-  # explicitly requested faces are left alone. Pango picks regional forms with OpenType
-  # locl, and for text it cannot tag it sends fontconfig "xx", which gets the Japanese face.
-  #
-  # Only the request's own language counts (qual="first"): fontconfig appends the locale's
-  # after it, which would otherwise outrank it. The rules need 65-nonlatin.conf's entries
-  # in place, hence 70-.
+  # 65-nonlatin.conf puts Noto CJK KR first, so prefer JP unless the text is tagged ko/zh.
+  # qual="first" ignores the locale's lang that fontconfig appends; 70- runs after 65-.
   cjkLangConf = let
-    # The first rule matching the text's language wins. Firefox and Pango pass the tag as a
-    # string, which "contains" matches as a substring; fc-match passes a language set, where it
-    # matches either tag extending the other, so zh matches zh-hk. Tags with no region hence
-    # match exactly and come first, then longer tags before the shorter ones within them.
-    # Chinese tagged with neither falls back to Simplified.
+    # First match wins: exact tags first, then longer tags before their prefixes.
     regions = let
       tag = compare: lang: region: {inherit compare lang region;};
     in [

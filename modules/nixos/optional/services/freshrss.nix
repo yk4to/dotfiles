@@ -24,10 +24,7 @@
           "PUID" = "1000";
           "PGID" = "1000";
           "CRON_MIN" = "1,16,31,46";
-          # 1.30.0+ blocks requests to private networks by default.
-          # rss-generator is deployed by Dokploy and published on the host's port 4000.
-          # Reach it via the docker0 gateway IP: FreshRSS resolves hosts with DNS only,
-          # so /etc/hosts entries such as host.docker.internal are rejected.
+          # 172.17.0.1:4000 is rss-generator (Dokploy); host.docker.internal doesn't resolve.
           "INTERNAL_HOST_ALLOWLIST" = "rss-bridge:80 rsshub:1200 172.17.0.1:4000";
         };
         ports = ["8080:80"];
@@ -36,8 +33,7 @@
 
       rss-bridge = {
         image = "rssbridge/rss-bridge:latest";
-        # `latest` is a moving tag; re-pull on start so security rebuilds are picked up
-        # (Docker has no `newer` policy; that one is podman-only)
+        # Re-pull the moving `latest` tag on start
         pull = "always";
         volumes = [
           "/srv/data/rss-bridge/config:/config"

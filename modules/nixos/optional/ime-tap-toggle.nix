@@ -25,19 +25,15 @@ in {
   };
 
   config = mkIf cfg.enable {
-    # keyd sees every key at the evdev level, so a tap only counts when no
-    # other key was pressed in between. fcitx5 cannot tell that on its own:
-    # niri swallows Mod+<key> shortcuts, so fcitx5 would see a bare Super tap.
+    # Detect taps in keyd: niri swallows Mod+<key>, so fcitx5 would see a bare tap.
     services.keyd = {
       enable = true;
       keyboards.default = {
         ids = ["*"];
         settings = {
-          # keyd does not see the mouse, so a long hold (e.g. Mod+drag in niri)
-          # must not count as a tap.
+          # keyd can't see the mouse, so a long hold (Mod+drag) isn't a tap.
           global.overload_tap_timeout = 250;
-          # Muhenkan is otherwise unused on a US layout; fcitx5 binds it to its
-          # trigger key in home/linux/optional/ime.nix.
+          # Muhenkan is fcitx5's trigger key (home/linux/optional/ime.nix).
           main.${cfg.key} = "overload(${layers.${cfg.key}}, muhenkan)";
         };
       };
