@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  mylib,
   pkgs,
   ...
 }: let
@@ -32,8 +33,8 @@ in {
     "Workspace.usesPaneGlass" = true;
 
     # Match Ghostty. Rex lists only monospaced families, hence the Mono variant.
-    "Workspace.terminalFontName" = "JetBrainsMono Nerd Font Mono";
-    "Workspace.terminalFallbackFontNames" = ["UDEV Gothic 35LG"];
+    "Workspace.terminalFontName" = "${mylib.fonts.mono.name} Mono";
+    "Workspace.terminalFallbackFontNames" = [mylib.fonts.monoJa.name];
     "Workspace.terminalFontPointSize" = config.optionalModules.base.ghostty.fontSizeInPt;
     "Workspace.terminalFontSmoothing" = true;
     "Workspace.terminalCursorStyle" = "bar";

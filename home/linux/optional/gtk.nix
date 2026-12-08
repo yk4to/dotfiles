@@ -25,7 +25,7 @@ in {
       # instead (toolkitScale in niri/default.nix assumes this size). Set explicitly so
       # dconf drops any smaller size written earlier.
       font = {
-        name = "Adwaita Sans";
+        inherit (mylib.fonts.ui) name;
         size = mylib.display.gtkDefaultPt;
       };
     };

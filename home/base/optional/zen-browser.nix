@@ -138,6 +138,9 @@ in {
             "ui.textScaleFactor" = mylib.round (100 / mylib.display.getToolkitScale mylib.display.gtkDefaultPt);
             # 0 = None: don't apply that text scale to web content as well.
             "browser.display.os-zoom-behavior" = 0;
+            # Latin-script pages get the UI font, as macOS gives them Helvetica. CJK pages
+            # keep fontconfig's sans-serif, whose taller line height suits Japanese text.
+            "font.name.sans-serif.x-western" = mylib.fonts.ui.name;
             # Zen rounds web content by this minus half the 8px gap around it, so 16 gives 12px:
             # concentric with niri's 20px window corners, 8px further out.
             "zen.theme.border-radius" = 16;
