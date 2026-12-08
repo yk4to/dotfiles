@@ -20,7 +20,7 @@ in {
       enable = true;
       colorScheme = "dark";
       gtk4.theme = config.gtk.theme;
-      # niri's toolkitScale assumes GTK's default size.
+      # Set explicitly so dconf drops older sizes; niri's toolkitScale assumes it.
       font = {
         inherit (mylib.fonts.ui) name;
         size = mylib.display.gtkDefaultPt;

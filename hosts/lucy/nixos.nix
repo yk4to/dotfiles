@@ -29,13 +29,15 @@
     tailscale.enable = true;
   };
 
-  # TODO: switch to the secureboot module
+  # Bootloader.
+  # NOTE: This will be replaced by the secureboot module.
   boot.loader = {
     systemd-boot = {
       enable = true;
 
       # Windows is on another ESP, so chainload it through the EFI shell.
-      # TODO: find its handle with `map -c` in "EFI Shell", then uncomment the entry below.
+      # TODO: After installation, boot "EFI Shell", run `map -c` and find the handle
+      #   whose `ls <handle>:\EFI` shows `Microsoft`, then uncomment the entry below.
       # ref: https://wiki.nixos.org/wiki/Dual_Booting_NixOS_and_Windows
       edk2-uefi-shell.enable = true;
       # windows."11" = {
