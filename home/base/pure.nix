@@ -16,8 +16,7 @@
 in {
   home.packages = [pureCompiled];
 
-  # Load Pure after the other interactive integrations. This preserves the
-  # initialization order validated by the Pure benchmark configuration.
+  # Load Pure after the other integrations.
   programs.zsh.initContent = lib.mkAfter ''
     fpath+=(${pureCompiled}/share/zsh/site-functions)
     zstyle :prompt:pure:prompt:success color green
