@@ -1,9 +1,9 @@
 {
   config,
+  pkgs,
   vars,
   inputs,
   isDarwin,
-  system,
   ...
 }: {
   imports = [
@@ -14,10 +14,8 @@
     )
   ];
 
-  # Install agenix
-  environment.systemPackages = [
-    inputs.agenix.packages."${system}".default
-  ];
+  # nixpkgs builds ragenix, so cache.nixos.org has it.
+  environment.systemPackages = [pkgs.ragenix];
 
   age.identityPaths = [
     "/etc/ssh/ssh_host_ed25519_key"

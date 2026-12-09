@@ -73,7 +73,10 @@
 
     nur.url = "github:nix-community/nur";
 
-    agenix.url = "github:yaxitech/ragenix";
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     secrets = {
       url = "github:yk4to/nix-secrets";
