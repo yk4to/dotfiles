@@ -29,7 +29,7 @@
       "https://nix-community.cachix.org"
       "https://noctalia.cachix.org"
       "https://cache.numtide.com"
-      # niri from the yk4to/niri fork, built by this repo's CI
+      # niri from the yk4to/niri fork and ragenix, built by this repo's CI
       "https://yk4to.cachix.org"
       # CUDA builds, for Sunshine on lucy
       "https://cache.nixos-cuda.org"
