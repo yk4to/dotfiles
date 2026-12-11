@@ -11,6 +11,7 @@
   optionalModules.nixos = {
     services.enable = true;
     tailscale.enable = true;
+    wakeOnLan.sender = true;
   };
 
   boot.loader = {
