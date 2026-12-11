@@ -29,7 +29,7 @@
 
     virtualisation.oci-containers.containers = {
       karakeep = {
-        image = "ghcr.io/karakeep-app/karakeep:0.35.0";
+        image = "ghcr.io/karakeep-app/karakeep:0.36.0";
 
         dependsOn = ["meilisearch" "chrome"];
 
