@@ -203,7 +203,7 @@ in {
         in
           listToAttrs (
             map (route dev) ["github.com" "hackmd.io" "rogiken.org" "localhost" "127.0.0.1" "[::1]"]
-            ++ map (route scienceTokyo) ["isct.ac.jp" "titech.ac.jp"]
+            ++ map (route scienceTokyo) ["isct.ac.jp" "titech.ac.jp" "tokyotech.app.box.com"]
           );
       };
     };
