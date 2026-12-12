@@ -188,6 +188,23 @@ in {
             icon = "fingerprint";
           };
         };
+
+        # Sync does not carry routes; the space ids are those of the synced spaces.
+        spaceRouting.routes = let
+          dev = "a5d97ca3-9efb-459f-9778-abe313b5149b";
+          scienceTokyo = "4532f045-5b2d-4b43-9411-07f560271df0";
+          # Match the host and its subdomains, not the domain anywhere in the URL.
+          route = space: host:
+            nameValuePair host {
+              reference = "^https?://([^/]+\\.)?${escapeRegex host}([:/?#]|$)";
+              matchType = "regex";
+              openIn = space;
+            };
+        in
+          listToAttrs (
+            map (route dev) ["github.com" "hackmd.io" "rogiken.org" "localhost" "127.0.0.1" "[::1]"]
+            ++ map (route scienceTokyo) ["isct.ac.jp" "titech.ac.jp" "tokyotech.app.box.com"]
+          );
       };
     };
   };
