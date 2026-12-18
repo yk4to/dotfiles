@@ -122,6 +122,7 @@
       "tinycast"
 
       # Notes
+      "bike"
       "inkdrop"
       "notion"
 
