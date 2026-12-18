@@ -907,7 +907,6 @@
         "rex": "rex",
         "secrets": "secrets",
         "symbolic-hotkeys": "symbolic-hotkeys",
-        "tinycast-tap": "tinycast-tap",
         "zen-browser": "zen-browser"
       }
     },
@@ -1027,22 +1026,6 @@
         "owner": "nix-systems",
         "ref": "future-26.11",
         "repo": "default",
-        "type": "github"
-      }
-    },
-    "tinycast-tap": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1796413885,
-        "narHash": "sha256-PQchOvTOrUhH5ZBukxNqwSPMGNsqgP5NYgUonuz4w8E=",
-        "owner": "abue-ammar",
-        "repo": "homebrew-tinycast",
-        "rev": "75420a33ff1a62f667ac1554a556a8fdc45d960c",
-        "type": "github"
-      },
-      "original": {
-        "owner": "abue-ammar",
-        "repo": "homebrew-tinycast",
         "type": "github"
       }
     },
