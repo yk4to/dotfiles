@@ -41,6 +41,7 @@ in {
           "/Applications/Ghostty.app"
           "/Applications/Rex.app"
           "/Applications/CotEditor.app"
+          "/Applications/Bike.app"
           "/Applications/Notion.app"
         ];
 
