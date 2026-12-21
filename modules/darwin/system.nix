@@ -31,7 +31,6 @@ in {
           "/System/Applications/Apps.app"
           (hmApp hm.programs.zen-browser.package.applicationName)
           "/System/Cryptexes/App/System/Applications/Safari.app"
-          "/Applications/Google Chrome.app"
           "/System/Applications/Notes.app"
           "/System/Applications/Music.app"
           "/System/Applications/System Settings.app"
