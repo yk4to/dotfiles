@@ -125,7 +125,7 @@
       # Dev Tools
       "apparency"
       "arduino-ide"
-      "balenaetcher"
+      "etcher"
       "orbstack"
       "raspberry-pi-imager"
       # "sf-symbols"
