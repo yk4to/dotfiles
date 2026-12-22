@@ -934,11 +934,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1796359798,
-        "narHash": "sha256-60L2rIpC60SdEhb3jWgGCvhUZS8VWNASB8v7hf0/PAw=",
+        "lastModified": 1797918687,
+        "narHash": "sha256-z3r38TO6N8V5HrP/qItq+fabLcvixzmYWShW7fWzwYg=",
         "owner": "yk4to",
         "repo": "nix-secrets",
-        "rev": "8ad467e5867131ccc8fca743139cbc5192062161",
+        "rev": "251aef655045cabd931cfc9977585367c3f4fe28",
         "type": "github"
       },
       "original": {
