@@ -13,7 +13,15 @@ let
   uid = 900;
   home = "/var/lib/${user}";
   cacheRoot = "${home}/cache";
-  names = genList (i: "gh-runner-${toString (i + 1)}") cfg.count;
+  # gh-runner-<pool>-<n>, each carrying its pool's settings
+  runners = listToAttrs (concatLists (mapAttrsToList (pool: p:
+      genList (i: let
+        n = toString (i + 1);
+      in
+        nameValuePair "gh-runner-${pool}-${n}" (p // {runnerName = "${config.networking.hostName}-${pool}-${n}";}))
+      p.count)
+    cfg.pools));
+  names = attrNames runners;
 
   # The PAT stays on the host: the container gets only a one-hour registration token.
   fetchRegistrationToken = pkgs.writeShellApplication {
@@ -46,7 +54,7 @@ let
     exec ./run.sh
   '';
 
-  mkContainer = name: {
+  mkContainer = name: runner: {
     # GitHub stops sending jobs to runners that fall far behind; Renovate bumps this.
     image = "ghcr.io/actions/actions-runner:2.339.1";
     podman.user = user;
@@ -54,8 +62,8 @@ let
     cmd = ["/entrypoint.sh"];
     environment = {
       RUNNER_REPOSITORY = cfg.repository;
-      RUNNER_NAME = "${config.networking.hostName}-${removePrefix "gh-runner-" name}";
-      RUNNER_LABELS = concatStringsSep "," cfg.labels;
+      RUNNER_NAME = runner.runnerName;
+      RUNNER_LABELS = concatStringsSep "," runner.labels;
       # Shared by the runners and outliving the throwaway containers
       RUNNER_TOOL_CACHE = "/cache/toolcache";
       npm_config_cache = "/cache/npm";
@@ -69,7 +77,7 @@ let
     extraOptions = [
       # The image's `runner` user owns the host-side cache directory.
       "--userns=keep-id:uid=1001,gid=1001"
-      "--memory=${cfg.memory}"
+      "--memory=${runner.memory}"
       "--pids-limit=4096"
       # The boot volume writes slowly; checkouts and node_modules go to memory, charged to --memory.
       "--tmpfs=/home/runner/_work:rw,exec,size=6g,mode=1777"
@@ -85,20 +93,27 @@ in {
       description = "Repository the runners register to.";
     };
 
-    count = mkOption {
-      type = types.ints.positive;
-      default = 3;
-    };
+    pools = mkOption {
+      description = "Groups of identical runners; workflows pick one by its labels.";
+      type = types.attrsOf (types.submodule {
+        options = {
+          count = mkOption {
+            type = types.ints.positive;
+            default = 1;
+          };
 
-    labels = mkOption {
-      type = types.listOf types.str;
-      default = [config.networking.hostName];
-      description = "Labels besides the default self-hosted, Linux and architecture ones.";
-    };
+          labels = mkOption {
+            type = types.listOf types.str;
+            description = "Labels besides the default self-hosted, Linux and architecture ones.";
+          };
 
-    memory = mkOption {
-      type = types.str;
-      default = "8g";
+          memory = mkOption {
+            type = types.str;
+            default = "8g";
+            description = "Memory limit, which also bounds the tmpfs workspace.";
+          };
+        };
+      });
     };
   };
 
@@ -127,7 +142,7 @@ in {
     virtualisation.podman.enable = true;
     virtualisation.oci-containers = {
       backend = "podman";
-      containers = genAttrs names mkContainer;
+      containers = mapAttrs mkContainer runners;
     };
 
     systemd.services =
