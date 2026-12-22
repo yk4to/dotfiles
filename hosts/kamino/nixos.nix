@@ -9,6 +9,10 @@
     # docker.enable = true;
     # wsl.enable = true;
     tailscale.enable = true;
+    githubRunners = {
+      enable = true;
+      repository = "nullpo-lab/rest-in-meme";
+    };
   };
 
   boot = {
