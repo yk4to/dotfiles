@@ -72,7 +72,7 @@ let
       "--memory=${cfg.memory}"
       "--pids-limit=4096"
       # The boot volume writes slowly; checkouts and node_modules go to memory, charged to --memory.
-      "--tmpfs=/home/runner/_work:rw,exec,size=6g,mode=0755,uid=1001,gid=1001"
+      "--tmpfs=/home/runner/_work:rw,exec,size=6g,mode=1777"
     ];
   };
 in {
