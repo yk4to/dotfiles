@@ -56,8 +56,7 @@ let
       RUNNER_REPOSITORY = cfg.repository;
       RUNNER_NAME = "${config.networking.hostName}-${removePrefix "gh-runner-" name}";
       RUNNER_LABELS = concatStringsSep "," cfg.labels;
-      # Per-runner caches that outlive the throwaway container
-      RUNNER_LOCAL_CACHE = "/cache";
+      # Shared by the runners and outliving the throwaway containers
       RUNNER_TOOL_CACHE = "/cache/toolcache";
       npm_config_cache = "/cache/npm";
       PIP_CACHE_DIR = "/cache/pip";
@@ -65,14 +64,15 @@ let
     environmentFiles = ["/run/${name}/registration.env"];
     volumes = [
       "${entrypoint}:/entrypoint.sh:ro"
-      "${cacheRoot}/${name}:/cache"
+      "${cacheRoot}:/cache"
     ];
     extraOptions = [
       # The image's `runner` user owns the host-side cache directory.
       "--userns=keep-id:uid=1001,gid=1001"
-      "--cpus=${toString cfg.cpus}"
       "--memory=${cfg.memory}"
       "--pids-limit=4096"
+      # The boot volume writes slowly; checkouts and node_modules go to memory, charged to --memory.
+      "--tmpfs=/home/runner/_work:rw,exec,size=6g,mode=0755,uid=1001,gid=1001"
     ];
   };
 in {
@@ -96,14 +96,9 @@ in {
       description = "Labels besides the default self-hosted, Linux and architecture ones.";
     };
 
-    cpus = mkOption {
-      type = types.number;
-      default = 2;
-    };
-
     memory = mkOption {
       type = types.str;
-      default = "7g";
+      default = "8g";
     };
   };
 
@@ -127,9 +122,7 @@ in {
       autoSubUidGidRange = true;
     };
 
-    systemd.tmpfiles.rules =
-      ["d ${cacheRoot} 0700 ${user} ${user} - -"]
-      ++ map (name: "d ${cacheRoot}/${name} 0700 ${user} ${user} - -") names;
+    systemd.tmpfiles.rules = ["d ${cacheRoot} 0700 ${user} ${user} - -"];
 
     virtualisation.podman.enable = true;
     virtualisation.oci-containers = {
@@ -149,7 +142,7 @@ in {
         };
       })
       // {
-        # Partly deleted tool or Next caches break builds, so those go whole or not at all.
+        # A partly deleted tool cache breaks setup-node and setup-python, so it is left alone.
         gh-runner-cleanup = {
           path = [config.virtualisation.podman.package pkgs.findutils];
           serviceConfig = {
@@ -158,8 +151,7 @@ in {
           };
           script = ''
             podman image prune --all --force
-            find ${cacheRoot}/*/npm ${cacheRoot}/*/pip -type f -atime +14 -delete 2>/dev/null || true
-            rm -rf ${cacheRoot}/*/next
+            find ${cacheRoot}/npm ${cacheRoot}/pip -type f -atime +14 -delete 2>/dev/null || true
           '';
         };
       };
