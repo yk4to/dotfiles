@@ -9,6 +9,8 @@ with lib;
 let
   cfg = config.optionalModules.nixos.githubRunners;
   user = "gh-runner";
+  # Fixed so nftables can match it: the ruleset check runs in the build sandbox, which has no such user.
+  uid = 900;
   home = "/var/lib/${user}";
   cacheRoot = "${home}/cache";
   names = genList (i: "gh-runner-${toString (i + 1)}") cfg.count;
@@ -113,9 +115,10 @@ in {
       mode = "400";
     };
 
-    users.groups.${user} = {};
+    users.groups.${user}.gid = uid;
     users.users.${user} = {
       isSystemUser = true;
+      inherit uid;
       group = user;
       inherit home;
       createHome = true;
@@ -167,7 +170,7 @@ in {
       content = ''
         chain output {
           type filter hook output priority filter; policy accept;
-          meta skuid != ${user} accept
+          meta skuid != ${toString uid} accept
           # Name resolution goes through MagicDNS.
           ip daddr 100.100.100.100 meta l4proto { tcp, udp } th dport 53 accept
           ip6 daddr fd7a:115c:a1e0::53 meta l4proto { tcp, udp } th dport 53 accept
