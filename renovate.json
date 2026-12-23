@@ -14,7 +14,7 @@
       "customType": "regex",
       "description": "Container images of oci-containers",
       "managerFilePatterns": ["/^modules/nixos/optional/services/.+\\.nix$/", "/^modules/nixos/optional/github-runners\\.nix$/"],
-      "matchStrings": ["image = \"(?<depName>[^\":]+):(?<currentValue>[^\"]+)\""],
+      "matchStrings": ["[iI]mage = \"(?<depName>[^\":]+):(?<currentValue>[^\"]+)\""],
       "datasourceTemplate": "docker"
     }
   ],

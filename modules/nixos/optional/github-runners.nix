@@ -54,9 +54,43 @@ let
     exec ./run.sh
   '';
 
+  # GitHub stops sending jobs to runners that fall far behind; Renovate bumps this.
+  baseImage = "ghcr.io/actions/actions-runner:2.339.1";
+
+  # The base image lacks the libraries headless Chromium needs (for benchmarks), and the runner user has no sudo.
+  containerfile = pkgs.writeText "gh-runner.Containerfile" ''
+    FROM ${baseImage}
+    USER root
+    RUN apt-get update \
+      && apt-get install -y --no-install-recommends \
+        libasound2t64 libatk-bridge2.0-0t64 libatk1.0-0t64 libatspi2.0-0t64 libcairo2 libcups2t64 \
+        libdbus-1-3 libdrm2 libgbm1 libglib2.0-0t64 libnspr4 libnss3 libpango-1.0-0 libx11-6 libxcb1 \
+        libxcomposite1 libxdamage1 libxext6 libxfixes3 libxkbcommon0 libxrandr2 \
+        fonts-noto-cjk fonts-noto-color-emoji \
+      && rm -rf /var/lib/apt/lists/*
+    USER runner
+  '';
+  # Rebuilt when the base image or the Containerfile changes
+  image = "localhost/gh-runner:${substring 0 12 (builtins.hashString "sha256" (builtins.readFile containerfile))}";
+
+  # The runners start together, so only one of them builds.
+  buildImage = pkgs.writeShellApplication {
+    name = "gh-runner-build-image";
+    runtimeInputs = [config.virtualisation.podman.package pkgs.util-linux];
+    text = ''
+      exec 9> "${home}/build-image.lock"
+      flock 9
+      podman image exists ${image} && exit 0
+      # An empty build context: the home directory holds the shared caches.
+      ctx=$(mktemp -d)
+      trap 'rm -rf "$ctx"' EXIT
+      podman build --pull=newer -t ${image} -f ${containerfile} "$ctx"
+    '';
+  };
+
   mkContainer = name: runner: {
-    # GitHub stops sending jobs to runners that fall far behind; Renovate bumps this.
-    image = "ghcr.io/actions/actions-runner:2.339.1";
+    inherit image;
+    pull = "never";
     podman.user = user;
     entrypoint = "/bin/bash";
     cmd = ["/entrypoint.sh"];
@@ -150,7 +184,10 @@ in {
         name = removePrefix "podman-" service;
       in {
         serviceConfig = {
-          ExecStartPre = ["${getExe fetchRegistrationToken} /run/${name}/registration.env"];
+          ExecStartPre = [
+            "${getExe buildImage}"
+            "${getExe fetchRegistrationToken} /run/${name}/registration.env"
+          ];
           # An ephemeral runner exits cleanly after each job; start a fresh container.
           Restart = mkForce "always";
           RestartSec = 5;
