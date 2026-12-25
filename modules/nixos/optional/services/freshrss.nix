@@ -15,7 +15,7 @@
 
     virtualisation.oci-containers.containers = {
       freshrss = {
-        image = "ghcr.io/linuxserver/freshrss:version-1.31.0";
+        image = "ghcr.io/linuxserver/freshrss:version-1.31.1";
         volumes = [
           "/srv/data/freshrss/config:/config"
         ];
