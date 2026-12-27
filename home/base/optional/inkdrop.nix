@@ -7,7 +7,8 @@
   system,
   ...
 }:
-with lib; let
+with lib;
+let
   cfg = config.optionalModules.base.inkdrop;
 in {
   imports = [
@@ -30,9 +31,15 @@ in {
       theme = "catppuccin-${config.catppuccin.flavor}";
 
       plugins = [
+        # Official plugins
         "math"
-        # "sidetoc"
-        # "emoji-picker"
+
+        # Community plugins
+        "pretty-toc"
+
+        # My plugins
+        "emoji-picker"
+        "power"
         "thumbnail-list"
       ];
 
