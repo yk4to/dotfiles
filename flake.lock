@@ -554,11 +554,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1798183085,
-        "narHash": "sha256-FrFbWwbKq3eHtVdLs5eNhXyCizhI5YJnOr2v4hVByNU=",
+        "lastModified": 1798366591,
+        "narHash": "sha256-wkw1U9qxpGrkCr9QONBuH7QO3sxKU9sf2Y0OzKy4Qok=",
         "owner": "yk4to",
         "repo": "nix-inkdrop",
-        "rev": "fe33b09132ad9fc96843c2dcebab60a2072e7717",
+        "rev": "7fe2e5cf66cf77bbf584be6f128d47eb6cf465ba",
         "type": "github"
       },
       "original": {

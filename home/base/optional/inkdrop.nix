@@ -43,6 +43,8 @@ in {
         "thumbnail-list"
       ];
 
+      mcpServer.enable = true;
+
       extraConfig = {
         "*" = {
           core = {
