@@ -1,4 +1,5 @@
 {
+  config,
   inputs,
   isDarwin,
   system,
@@ -10,6 +11,7 @@
     args = ["mcp-server"];
   };
   codex = inputs.llm-agents.packages.${system}.codex;
+  localServers = lib.filterAttrs (_: server: server.command != null) config.programs.mcp.servers;
 in {
   imports = [inputs.mcp-servers-nix.homeManagerModules.default];
 
@@ -20,9 +22,10 @@ in {
   };
 
   # enableMcpIntegration would replace config.toml; `codex mcp add` upserts only its table
-  home.activation.codexMcpIntegration = lib.mkIf isDarwin (
-    lib.hm.dag.entryAfter ["writeBoundary"] ''
-      run ${codex}/bin/codex mcp add simplemoney -- ${lib.escapeShellArg simplemoneyServer.command} ${lib.concatMapStringsSep " " lib.escapeShellArg simplemoneyServer.args} || true
-    ''
+  home.activation.codexMcpIntegration = lib.hm.dag.entryAfter ["writeBoundary"] (
+    lib.concatStrings (lib.mapAttrsToList (name: server: ''
+        run ${codex}/bin/codex mcp add ${lib.escapeShellArgs ([name "--" server.command] ++ server.args)} || true
+      '')
+      localServers)
   );
 }
