@@ -50,26 +50,20 @@
       };
 
       rsshub = {
-        image = "diygod/rsshub:chromium-bundled";
+        image = "diygod/rsshub:chromium-bundled-2026-12-28";
         environment = {
           "NODE_ENV" = "production";
           "CACHE_TYPE" = "redis";
           "REDIS_URL" = "redis://redis:6379/";
-          "PUPPETEER_WS_ENDPOINT" = "ws://browserless:3000";
         };
         ports = ["1200:1200"];
-        dependsOn = ["redis" "browserless"];
+        dependsOn = ["redis"];
         networks = ["rss-net"];
         environmentFiles = [config.age.secrets.rsshub.path];
       };
 
-      browserless = {
-        image = "browserless/chrome";
-        networks = ["rss-net"];
-      };
-
       redis = {
-        image = "redis:alpine";
+        image = "redis:8.12.2-alpine";
         volumes = [
           "/srv/data/rsshub/data:/data"
         ];
@@ -85,7 +79,7 @@
     systemd.services."create-docker-rss-network" = {
       after = ["docker.service"];
       requires = ["docker.service"];
-      before = map (name: "docker-${name}.service") ["freshrss" "rss-bridge" "rsshub" "browserless" "redis"];
+      before = map (name: "docker-${name}.service") ["freshrss" "rss-bridge" "rsshub" "redis"];
       serviceConfig = {
         Type = "oneshot";
         RemainAfterExit = true;
