@@ -36,11 +36,14 @@
     # Not following nixpkgs, and tracking the `cachix` branch, to hit noctalia.cachix.org.
     noctalia.url = "github:noctalia-dev/noctalia/cachix";
 
-    # niri with extra window rules (see the fork's README), built with the nixpkgs recipe.
+    # niri with extra window rules and virtual outputs (see the fork's README), built with the nixpkgs recipe.
     niri-src = {
-      url = "github:yk4to/niri/integration";
+      url = "github:yk4to/niri?ref=feat/virtual-output-v2";
       flake = false;
     };
+
+    # Not following nixpkgs, to hit nix.unom.io.
+    punktfunk.url = "github:punktfunk/punktfunk/nix-stable";
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
