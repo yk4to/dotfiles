@@ -17,6 +17,11 @@ in {
   };
 
   config = mkIf cfg.enable {
+    nix.settings = {
+      substituters = ["https://nix.unom.io"];
+      trusted-public-keys = ["punktfunk-cache-1:yhOJmHxzg6tzXpxSFzlYn6Pc6r0jHprsWqt8MZC654o="];
+    };
+
     services.punktfunk.host = {
       enable = true;
       # The default builds from our nixpkgs for Mesa's sake, which takes an hour; NVIDIA doesn't need it
