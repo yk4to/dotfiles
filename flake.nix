@@ -45,6 +45,11 @@
     # Not following nixpkgs, to hit nix.unom.io.
     punktfunk.url = "github:punktfunk/punktfunk/nix-stable";
 
+    pods = {
+      url = "github:superultrainc/pods";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     llm-agents.url = "github:numtide/llm-agents.nix";
 
     codex-plugin-cc = {
