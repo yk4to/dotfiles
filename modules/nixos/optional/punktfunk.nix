@@ -34,5 +34,8 @@ in {
       gamescopeHdr = false;
       settings.PUNKTFUNK_CLIPBOARD = "text";
     };
+
+    # Upstream orders only the host after the session, which makes a cycle that drops the host
+    systemd.user.services.punktfunk-web.after = ["graphical-session.target"];
   };
 }
