@@ -2,6 +2,7 @@
   config,
   inputs,
   lib,
+  pkgs,
   system,
   vars,
   ...
@@ -9,6 +10,39 @@
 with lib;
 let
   cfg = config.optionalModules.nixos.punktfunk;
+
+  noctalia = config.home-manager.users.${vars.username}.programs.noctalia.package;
+
+  relock = pkgs.writeShellApplication {
+    name = "punktfunk-relock";
+    runtimeInputs = [
+      config.services.punktfunk.host.package
+      noctalia
+      pkgs.jq
+    ];
+    text = ''
+      # A file, so that it survives this service restarting mid-stream
+      marker="$XDG_RUNTIME_DIR/punktfunk-relock"
+
+      punktfunk-host ctl watch --kinds stream.started,stream.stopped |
+        jq --unbuffered -r .kind |
+        while read -r kind; do
+          if [ "$kind" = stream.started ]; then
+            if noctalia msg status | jq -e .locked > /dev/null; then
+              touch "$marker"
+            fi
+            continue
+          fi
+
+          # An unreachable host has no sessions left either
+          sessions=$(punktfunk-host ctl status --json | jq .data.active_sessions) || sessions=0
+          if [ -e "$marker" ] && [ "$sessions" = 0 ]; then
+            until noctalia msg session lock; do sleep 1; done
+            rm "$marker"
+          fi
+        done
+    '';
+  };
 in {
   imports = [inputs.punktfunk.nixosModules.default];
 
@@ -56,5 +90,21 @@ in {
       } > "$dir/web-password.new"
       mv "$dir/web-password.new" "$dir/web-password"
     '';
+
+    # Unlocking remotely would otherwise leave the desk unlocked after disconnecting
+    systemd.user.services.punktfunk-relock = {
+      description = "Lock the session again after a Punktfunk stream that started locked";
+      wantedBy = ["graphical-session.target"];
+      partOf = ["graphical-session.target"];
+      after = [
+        "graphical-session.target"
+        "punktfunk-host.service"
+      ];
+      serviceConfig = {
+        ExecStart = getExe relock;
+        Restart = "always";
+        RestartSec = 5;
+      };
+    };
   };
 }
