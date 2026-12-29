@@ -9,11 +9,6 @@
   rex = "${config.home.homeDirectory}/Library/Application Support/com.superlogical.rex/RexServer/Versions/Current/Rex Server.app/Contents/MacOS/rex";
   rexSocket = "${config.home.homeDirectory}/Library/Application Support/rex/server.sock";
 
-  codexPermissions = pkgs.writers.writePython3 "rex-codex-permissions" {
-    libraries = [pkgs.python3Packages.tomlkit];
-    flakeIgnore = ["E501"];
-  } (builtins.readFile ./codex-permissions.py);
-
   themeFile = "catppuccin-${config.catppuccin.flavor}.conf";
 in {
   # Use the app's CLI so it always matches the app's server; linking it also puts it on PATH outside Rex.
@@ -65,9 +60,18 @@ in {
   '';
 
   # Codex's sandbox blocks the Rex socket, so `rex` fails inside Codex without this profile.
-  home.activation.rexCodexPermissions = lib.hm.dag.entryAfter ["writeBoundary"] ''
-    if [ -d "${config.home.homeDirectory}/.codex" ]; then
-      run ${codexPermissions} "${config.home.homeDirectory}/.codex/config.toml" "${rexSocket}" || true
-    fi
-  '';
+  programs.codex.settings = {
+    default_permissions = "rex";
+    permissions.rex = {
+      description = "Workspace access plus the Rex server socket";
+      extends = ":workspace";
+      network = {
+        enabled = true;
+        mode = "limited";
+        unix_sockets.${rexSocket} = "allow";
+      };
+    };
+    # Without the proxy, an enabled network is unrestricted rather than limited to the socket.
+    features.network_proxy.enabled = true;
+  };
 }
