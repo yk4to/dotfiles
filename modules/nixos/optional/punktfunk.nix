@@ -63,7 +63,7 @@ in {
     (mkIf cfg.enable {
       services.punktfunk.host = {
         enable = true;
-        # The default builds from our nixpkgs for Mesa's sake, which takes an hour; NVIDIA doesn't need it
+        # The default spends an hour building against our Mesa, which NVIDIA doesn't need
         package = prebuilt.punktfunk-host;
         users = [vars.username];
         desktopSession = true;
@@ -77,7 +77,6 @@ in {
       # Upstream orders only the host after the session, which makes a cycle that drops the host
       systemd.user.services.punktfunk-web.after = ["graphical-session.target"];
 
-      # Same login as Sunshine had
       age.secrets.punktfunk-password = {
         file = "${inputs.secrets}/sunshine.age";
         owner = vars.username;
@@ -96,7 +95,6 @@ in {
         mv "$dir/web-password.new" "$dir/web-password"
       '';
 
-      # Unlocking remotely would otherwise leave the desk unlocked after disconnecting
       systemd.user.services.punktfunk-relock = {
         description = "Lock the session again after a Punktfunk stream that started locked";
         wantedBy = ["graphical-session.target"];
