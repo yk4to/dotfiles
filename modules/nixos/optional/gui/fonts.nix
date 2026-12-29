@@ -8,7 +8,6 @@
   fonts = mylib.fonts;
 
   # 65-nonlatin.conf puts Noto CJK KR first, so prefer JP unless the text is tagged ko/zh.
-  # qual="first" ignores the locale's lang that fontconfig appends; 70- runs after 65-.
   cjkLangConf = let
     # First match wins: exact tags first, then longer tags before their prefixes.
     regions = let
@@ -45,6 +44,7 @@
           "  </match>"
         ]
       );
+    # qual="first" ignores the locale's lang that fontconfig appends.
     langIs = compare: lang: ''<test name="lang" qual="first" compare="${compare}"><string>${lang}</string></test>'';
     langIsNot = lang: ''<test name="lang" qual="first" compare="not_contains"><string>${lang}</string></test>'';
     hasFamily = family: ''<test name="family" qual="any"><string>${family}</string></test>'';

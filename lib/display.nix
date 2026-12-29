@@ -41,26 +41,21 @@
   macPxPerPt = 1.0;
   linuxPxPerPt = 96.0 / 72.0;
 
-  # Linux pt size that renders as large as `macPt` does on macOS.
   getLinuxPt = macPt: macPt * macPxPerPt / linuxPxPerPt;
 
-  # macOS's system UI text size.
   macSystemFontPt = 13.0;
   macSystemFontPx = macSystemFontPt * macPxPerPt;
 
-  # Scale that brings `defaultPx` text to macOS's system text size.
   getUiScale = defaultPx: macSystemFontPx / defaultPx;
 
-  # GTK's default UI text size, also followed by Qt via the gtk3 platform theme.
+  # Qt follows this too, via the gtk3 platform theme.
   gtkDefaultPt = 11.0;
 
-  # getUiScale for a toolkit's default pt size (GTK: 13 / 14.67px = 0.886).
   getToolkitScale = defaultLinuxPt: getUiScale (defaultLinuxPt * linuxPxPerPt);
 
   # Xcursor's default size, which GTK desktops pair with their 11pt text.
   xcursorDefaultSize = 24;
 in {
-  # Shrink the cursor along with app windows: 24 * 0.886 = 21.
   cursorSize = round (xcursorDefaultSize * getToolkitScale gtkDefaultPt);
 
   # Niri can take fractional scales directly, so keep the ideal float without rounding.

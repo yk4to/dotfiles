@@ -33,7 +33,6 @@ with lib; let
       fi
     '';
 
-  # Focus ring in the flavor's blue, read from the palette at build time.
   focusRing =
     pkgs.runCommand "niri-focus-ring.kdl" {
       palette = "${config.catppuccin.sources.palette}/palette.json";

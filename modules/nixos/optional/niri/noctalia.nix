@@ -11,8 +11,7 @@ in {
   imports = [inputs.noctalia.nixosModules.default];
 
   config = lib.mkIf config.optionalModules.nixos.niri.enable {
-    # Only for the services Noctalia uses; Home Manager installs and runs it.
-    # power-profiles-daemon also keeps nixos-hardware from enabling TLP.
+    # Only for its services (power-profiles-daemon also keeps TLP off); Home Manager runs Noctalia.
     programs.noctalia = {
       enable = true;
       package = null;
@@ -26,7 +25,6 @@ in {
       passwordlessSyncUsers = [vars.username];
       settings = {
         keyboard.layout = config.services.xserver.xkb.layout;
-        # Same cursor size as the session, see mylib.display.cursorSize
         cursor.size = mylib.display.cursorSize;
       };
       cursorTheme = {

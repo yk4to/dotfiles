@@ -29,7 +29,6 @@
     tailscale.enable = true;
   };
 
-  # Bootloader.
   # NOTE: This will be replaced by the secureboot module.
   boot.loader = {
     systemd-boot = {

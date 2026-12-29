@@ -117,8 +117,7 @@ in {
         # macOS' screenshot shortcuts.
         "Mod+Shift+3".spawn = noctalia "screenshot-fullscreen";
         "Mod+Shift+4".spawn = noctalia "screenshot-region --annotate";
-        # Click a window to capture it. niri captures it, as Noctalia's window capture
-        # needs a protocol niri lacks; the file is named like Noctalia's screenshots.
+        # niri captures the window, as Noctalia's window capture needs a protocol niri lacks.
         "Mod+Shift+5".spawn-sh = ''id=$(niri msg --json pick-window | ${getExe pkgs.jq} -r ".id // empty") && [ -n "$id" ] && niri msg action screenshot-window --id "$id" --path "$HOME/Pictures/screenshot_$(date +%Y%m%d_%H%M%S)-window.png"'';
 
         "XF86AudioPlay".spawn = noctalia "media toggle";

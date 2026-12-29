@@ -7,8 +7,7 @@
   docker = "${pkgs.docker}/bin/docker";
   traefikImage = "traefik:v3.6.25";
 in {
-  # Declarative equivalent of https://dokploy.com/install.sh.
-  # Each step is idempotent; Dokploy updates itself from its UI afterwards.
+  # Declarative https://dokploy.com/install.sh; Dokploy updates itself from its UI afterwards.
   config = lib.mkIf config.optionalModules.nixos.services.enable {
     systemd.tmpfiles.rules = [
       "d /etc/dokploy 0777 root root - -"

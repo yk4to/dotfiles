@@ -16,12 +16,10 @@ with lib; {
       fcitx5 = {
         waylandFrontend = true;
 
-        # Shift_L is fcitx5's default AltTriggerKeys; it swallows the press, so
-        # Hazkey never sees it and Shift+uppercase can't enter direct input.
+        # The default, Shift_L, swallows the press, so Shift+uppercase never reaches Hazkey.
         settings.globalOptions = {
           "Hotkey/AltTriggerKeys" = {};
-          # Muhenkan is what keyd sends for a modifier tap on hosts that enable
-          # optionalModules.nixos.imeTapToggle.
+          # keyd sends Muhenkan for a modifier tap (optionalModules.nixos.imeTapToggle).
           "Hotkey/TriggerKeys" = {
             "0" = "Control+space";
             "1" = "Zenkaku_Hankaku";

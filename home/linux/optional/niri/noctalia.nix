@@ -12,7 +12,6 @@
   noctaliaBodyPx = 14.0;
   noctaliaBarThickness = 34;
 
-  # Shrinks shell text to macOS's system size, spacing included
   uiScale = mylib.display.getUiScale noctaliaBodyPx;
 
   cfg = config.optionalModules.linux.niri;
@@ -39,7 +38,6 @@ in {
           spawn-at-startup = "noctalia";
         }
         {
-          # Floating Noctalia settings window.
           window-rule = {
             match._props.app-id = "^dev\\.noctalia\\.Noctalia$";
             open-floating = true;
@@ -48,7 +46,7 @@ in {
           };
         }
         {
-          # Blurred wallpaper in the overview (requires `backdrop.enabled`).
+          # Requires `backdrop.enabled`.
           layer-rule = {
             match._props.namespace = "^noctalia-backdrop";
             place-within-backdrop = true;
@@ -84,7 +82,6 @@ in {
 
         shell = {
           avatar_path = "${../../../../icon.jpg}";
-          # Replaces the polkit-kde agent previously provided by niri-flake.
           polkit_agent = true;
           greeter_sync.auto_sync = true;
         };
@@ -104,7 +101,6 @@ in {
           order = ["main"];
 
           main = {
-            # Full-length bar with square corners.
             margin_ends = 0;
             radius = 0;
 

@@ -10,7 +10,6 @@
 
   # Layered on top of koji's defaults, so the default commit types are kept
   xdg.configFile."koji/config.toml".source = (pkgs.formats.toml {}).generate "koji-config.toml" {
-    # Suggest scopes from the commit history
     autocomplete = true;
   };
 
@@ -31,8 +30,7 @@
 
       alias = {
         main = "switch main";
-        # Conventional commit via koji, committed by git itself so that hooks run
-        # (koji commits via libgit2). Extra args are passed to `git commit`.
+        # Commit with git itself, since koji commits via libgit2 and skips hooks.
         cz = ''!f() { git commit -m "$(koji --stdout)" "$@"; }; f'';
       };
 

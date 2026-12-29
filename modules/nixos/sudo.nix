@@ -13,7 +13,6 @@
       *) exit 0 ;;
     esac
 
-    # PAM_TTY when sudo sets it, otherwise sudo's controlling terminal
     tty="''${PAM_TTY:-}"
     case "$tty" in
       /dev/pts/*) ;;

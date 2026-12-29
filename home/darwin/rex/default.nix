@@ -11,7 +11,7 @@
 
   themeFile = "catppuccin-${config.catppuccin.flavor}.conf";
 in {
-  # Use the app's CLI so it always matches the app's server; linking it also puts it on PATH outside Rex.
+  # Use the app's CLI so it always matches the app's server.
   programs.rex.package = pkgs.runCommand "rex-app-cli" {meta.mainProgram = "rex";} ''
     mkdir -p $out/bin
     ln -s ${lib.escapeShellArg rex} $out/bin/rex
