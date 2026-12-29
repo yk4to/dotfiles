@@ -537,11 +537,11 @@
     "niri-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798479061,
-        "narHash": "sha256-UvsFlctTb9Cj6D3Iq5twIoRObcoc5IpiKc900nXG8sk=",
+        "lastModified": 1798511987,
+        "narHash": "sha256-aNyHIbKV14YBg7bmvOhhRqcm9sS8U6t6PifGEjS4q6I=",
         "owner": "yk4to",
         "repo": "niri",
-        "rev": "2c5358102182421436d6b72727b625a944d7f3df",
+        "rev": "d5ea1f92b07e2b01d313470ebfb3281600057cd0",
         "type": "github"
       },
       "original": {
