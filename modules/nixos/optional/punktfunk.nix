@@ -10,6 +10,7 @@
 with lib;
 let
   cfg = config.optionalModules.nixos.punktfunk;
+  prebuilt = inputs.punktfunk.packages.${system};
 
   noctalia = config.home-manager.users.${vars.username}.programs.noctalia.package;
 
@@ -48,63 +49,78 @@ in {
 
   options.optionalModules.nixos.punktfunk = {
     enable = mkEnableOption "Punktfunk, a desktop and game stream host";
+    client.enable = mkEnableOption "the Punktfunk client";
   };
 
-  config = mkIf cfg.enable {
-    nix.settings = {
-      substituters = ["https://nix.unom.io"];
-      trusted-public-keys = ["punktfunk-cache-1:yhOJmHxzg6tzXpxSFzlYn6Pc6r0jHprsWqt8MZC654o="];
-    };
-
-    services.punktfunk.host = {
-      enable = true;
-      # The default builds from our nixpkgs for Mesa's sake, which takes an hour; NVIDIA doesn't need it
-      package = inputs.punktfunk.packages.${system}.punktfunk-host;
-      users = [vars.username];
-      desktopSession = true;
-      # Reached over Tailscale only
-      openFirewall = false;
-      # Would build a patched gamescope from source
-      gamescopeHdr = false;
-      settings.PUNKTFUNK_CLIPBOARD = "text";
-    };
-
-    # Upstream orders only the host after the session, which makes a cycle that drops the host
-    systemd.user.services.punktfunk-web.after = ["graphical-session.target"];
-
-    # Same login as Sunshine had
-    age.secrets.punktfunk-password = {
-      file = "${inputs.secrets}/sunshine.age";
-      owner = vars.username;
-      mode = "400";
-    };
-
-    # The console replaces the password with its hash; keeping that line keeps browsers signed in
-    systemd.user.services.punktfunk-web-init.preStart = ''
-      umask 077
-      dir="$HOME/.config/punktfunk"
-      mkdir -p "$dir"
-      {
-        printf "PUNKTFUNK_UI_PASSWORD='%s'\n" "$(cat ${config.age.secrets.punktfunk-password.path})"
-        grep '^PUNKTFUNK_UI_PASSWORD_HASH=' "$dir/web-password" || true
-      } > "$dir/web-password.new"
-      mv "$dir/web-password.new" "$dir/web-password"
-    '';
-
-    # Unlocking remotely would otherwise leave the desk unlocked after disconnecting
-    systemd.user.services.punktfunk-relock = {
-      description = "Lock the session again after a Punktfunk stream that started locked";
-      wantedBy = ["graphical-session.target"];
-      partOf = ["graphical-session.target"];
-      after = [
-        "graphical-session.target"
-        "punktfunk-host.service"
-      ];
-      serviceConfig = {
-        ExecStart = getExe relock;
-        Restart = "always";
-        RestartSec = 5;
+  config = mkMerge [
+    (mkIf (cfg.enable || cfg.client.enable) {
+      nix.settings = {
+        substituters = ["https://nix.unom.io"];
+        trusted-public-keys = ["punktfunk-cache-1:yhOJmHxzg6tzXpxSFzlYn6Pc6r0jHprsWqt8MZC654o="];
       };
-    };
-  };
+    })
+
+    (mkIf cfg.enable {
+      services.punktfunk.host = {
+        enable = true;
+        # The default builds from our nixpkgs for Mesa's sake, which takes an hour; NVIDIA doesn't need it
+        package = prebuilt.punktfunk-host;
+        users = [vars.username];
+        desktopSession = true;
+        # Reached over Tailscale only
+        openFirewall = false;
+        # Would build a patched gamescope from source
+        gamescopeHdr = false;
+        settings.PUNKTFUNK_CLIPBOARD = "text";
+      };
+
+      # Upstream orders only the host after the session, which makes a cycle that drops the host
+      systemd.user.services.punktfunk-web.after = ["graphical-session.target"];
+
+      # Same login as Sunshine had
+      age.secrets.punktfunk-password = {
+        file = "${inputs.secrets}/sunshine.age";
+        owner = vars.username;
+        mode = "400";
+      };
+
+      # The console replaces the password with its hash; keeping that line keeps browsers signed in
+      systemd.user.services.punktfunk-web-init.preStart = ''
+        umask 077
+        dir="$HOME/.config/punktfunk"
+        mkdir -p "$dir"
+        {
+          printf "PUNKTFUNK_UI_PASSWORD='%s'\n" "$(cat ${config.age.secrets.punktfunk-password.path})"
+          grep '^PUNKTFUNK_UI_PASSWORD_HASH=' "$dir/web-password" || true
+        } > "$dir/web-password.new"
+        mv "$dir/web-password.new" "$dir/web-password"
+      '';
+
+      # Unlocking remotely would otherwise leave the desk unlocked after disconnecting
+      systemd.user.services.punktfunk-relock = {
+        description = "Lock the session again after a Punktfunk stream that started locked";
+        wantedBy = ["graphical-session.target"];
+        partOf = ["graphical-session.target"];
+        after = [
+          "graphical-session.target"
+          "punktfunk-host.service"
+        ];
+        serviceConfig = {
+          ExecStart = getExe relock;
+          Restart = "always";
+          RestartSec = 5;
+        };
+      };
+    })
+
+    (mkIf cfg.client.enable {
+      services.punktfunk.client = {
+        enable = true;
+        # Loads the system's Mesa, which needs a glibc at least as new as its own
+        package =
+          mkIf (versionAtLeast inputs.punktfunk.inputs.nixpkgs.legacyPackages.${system}.glibc.version pkgs.glibc.version)
+          prebuilt.punktfunk-client;
+      };
+    })
+  ];
 }
