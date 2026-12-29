@@ -78,7 +78,7 @@ in {
       systemd.user.services.punktfunk-web.after = ["graphical-session.target"];
 
       age.secrets.punktfunk-password = {
-        file = "${inputs.secrets}/sunshine.age";
+        file = "${inputs.secrets}/punktfunk.age";
         owner = vars.username;
         mode = "400";
       };
