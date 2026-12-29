@@ -20,12 +20,13 @@
     stateVersion = "26.05";
     displays = [
       {
-        # Dell S2722QC
-        connector = "HDMI-A-1";
+        # KTC M27P6
+        connector = "DP-2";
         resolution = {
           width = 3840;
           height = 2160;
         };
+        refreshRate = 160;
         inch = 27;
       }
     ];
