@@ -125,7 +125,7 @@ in {
               window-rule = {
                 _children = [
                   # Remote desktop video would be resampled.
-                  {exclude._props.app-id = ''^com\.moonlight_stream\.Moonlight$'';}
+                  {exclude._props.app-id = ''^io\.unom\.punktfunk$'';}
                   # Noctalia's windows are already shrunk by its own ui_scale.
                   {exclude._props.app-id = ''^dev\.noctalia\.'';}
                 ];

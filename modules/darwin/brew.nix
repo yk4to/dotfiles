@@ -61,6 +61,7 @@
       "CleanMyKeyboard" = 6468120888;
       "DaisyDisk" = 411643860;
       "Hand Mirror" = 1502839586;
+      "Punktfunk" = 6779991756;
       "Pure Paste" = 1611378436;
       "Sleeve" = 1606145041;
       "Speedtest" = 1153157709;
@@ -163,7 +164,6 @@
 
       # Others
       "anki"
-      "moonlight"
     ];
   };
 

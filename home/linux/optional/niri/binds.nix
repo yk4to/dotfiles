@@ -19,7 +19,7 @@ in {
       binds = {
         "Mod+Shift+Slash".show-hotkey-overlay = {};
 
-        # Escape hatch when an app (e.g. Moonlight) grabs all shortcuts.
+        # Escape hatch when an app grabs all shortcuts.
         "Mod+Escape" = {
           _props.allow-inhibiting = false;
           toggle-keyboard-shortcuts-inhibit = {};
