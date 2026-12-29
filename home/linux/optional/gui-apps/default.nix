@@ -20,8 +20,6 @@ in {
         slack
 
         todoist-electron
-
-        moonlight-qt
       ])
       # Official Linux builds, tracked more closely by llm-agents than nixpkgs.
       ++ (with inputs.llm-agents.packages.${system}; [

@@ -164,7 +164,6 @@
 
       # Others
       "anki"
-      "moonlight"
     ];
   };
 
