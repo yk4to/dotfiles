@@ -21,7 +21,6 @@ in {
     networking = {
       nftables.enable = true;
 
-      # always allow traffic from your Tailscale network
       firewall.trustedInterfaces = ["tailscale0"];
     };
 

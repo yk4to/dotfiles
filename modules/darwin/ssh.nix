@@ -1,5 +1,5 @@
 {vars, ...}: {
-  # Remote Login with key auth only; authorized keys come from modules/base/ssh.nix.
+  # Authorized keys come from modules/base/ssh.nix.
   services.openssh = {
     enable = true;
     extraConfig = ''

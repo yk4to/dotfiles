@@ -9,7 +9,6 @@ max_depth=4
 
 declare -A checked_packages=()
 
-# Finds a program named in an Exec line on the profiles' PATH.
 resolve_program() {
   local prog=$1 profile
   if [[ $prog == /* ]]; then
@@ -24,7 +23,6 @@ resolve_program() {
   done
 }
 
-# Succeeds when the store package holding $1 ships a web engine's resource bundle.
 package_has_web_engine() {
   local package
   package=$(cut -d/ -f1-4 <<<"$1")
@@ -36,7 +34,6 @@ package_has_web_engine() {
   [[ -n ${checked_packages[$package]} ]]
 }
 
-# Succeeds when $1, or a program its wrapper scripts launch, belongs to a web engine.
 is_web_engine() {
   local path depth=$2 target
   path=$(realpath -e -- "$1" 2>/dev/null) || return 1
@@ -56,7 +53,6 @@ is_web_engine() {
   return 1
 }
 
-# The first word of an Exec line that names the program, skipping `env` and VAR=value.
 exec_program() {
   local word
   for word in $1; do

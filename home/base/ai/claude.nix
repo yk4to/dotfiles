@@ -12,7 +12,6 @@
     name = "claude-statusline";
     runtimeInputs = [pkgs.jq];
     text = ''
-      # Name the account after its config directory, such as univ for ~/.claude-univ.
       account=""
       if [ -n "''${CLAUDE_CONFIG_DIR:-}" ] && [ "$(basename "$CLAUDE_CONFIG_DIR")" != .claude ]; then
         account=$(basename "$CLAUDE_CONFIG_DIR")
@@ -28,7 +27,6 @@ in {
     enableMcpIntegration = true;
     plugins.codex = "${inputs.codex-plugin-cc}/plugins/codex";
 
-    # Instructions shared with Codex (codex.nix)
     context = ./AGENTS.md;
 
     # Claude Code writes to settings.json too

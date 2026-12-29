@@ -40,7 +40,7 @@
 
   packages = pkgs: map (role: role.package pkgs);
 
-  # A CSS font-family value; generic families stay unquoted.
+  # CSS generic families must stay unquoted.
   css = let
     generic = ["serif" "sans-serif" "monospace" "system-ui" "ui-monospace"];
   in

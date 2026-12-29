@@ -7,7 +7,6 @@
   vars,
   ...
 }: let
-  # Move REX_BIN_DIR to the front without duplicating it.
   rexPath = ''
     if [[ -n "$REX_BIN_DIR" ]]; then
       path=("$REX_BIN_DIR" ''${path:#$REX_BIN_DIR})
@@ -17,7 +16,7 @@
   # On macOS this is the app's CLI (home/darwin/rex).
   rex = lib.getExe config.programs.rex.package;
 
-  # The Mac reaches the Linux servers and they reach it back; the icon matches Add Remote Host….
+  # The Mac reaches the Linux servers and they reach it back.
   otherPlatformHosts = builtins.attrNames (lib.filterAttrs (_: m: m.platform.isDarwin != isDarwin) machines);
 in {
   imports = [inputs.rex.homeManagerModules.default];
@@ -33,7 +32,7 @@ in {
       otherPlatformHosts;
   };
 
-  # Linux machines run a personal Rex server for the Mac and iOS apps to reach over ssh; lingering is in modules/nixos/rex.nix.
+  # The Mac and iOS apps reach this server over ssh; lingering is in modules/nixos/rex.nix.
   services.rex.enable = !isDarwin;
 
   # NixOS and nix-darwin reset PATH, dropping Rex's REX_BIN_DIR; restore it in login shells too.
@@ -48,7 +47,6 @@ in {
     fi
   '';
 
-  # Install Rex's skill and session hooks into the agents found here, such as Claude Code and Codex.
   home.activation.rexSkill = lib.hm.dag.entryAfter ["writeBoundary"] ''
     if [ -x "${rex}" ]; then
       run "${rex}" --autostart=false skill setup --session-naming || true

@@ -92,7 +92,6 @@ def rows(paths, before, after):
     lines = ["| Input | Before | After | |", "| --- | --- | --- | --- |"]
     for path in paths:
         old, new = before.get(path), after.get(path)
-        # Name the repository when the input now points somewhere else.
         moved = bool(
             old and new and "locked" in old and "locked" in new and source(old) != source(new)
         )
