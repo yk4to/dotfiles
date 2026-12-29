@@ -14,7 +14,7 @@
       "customType": "regex",
       "description": "Container images of oci-containers",
       "managerFilePatterns": ["/^modules/nixos/optional/services/.+\\.nix$/"],
-      "matchStrings": ["image = \"(?<depName>[^\":]+):(?<currentValue>[^\"]+)\""],
+      "matchStrings": ["[iI]mage = \"(?<depName>[^\":]+):(?<currentValue>[^\"]+)\""],
       "datasourceTemplate": "docker"
     }
   ],
@@ -35,6 +35,10 @@
     {
       "matchPackageNames": ["ghcr.io/linuxserver/freshrss"],
       "versioning": "regex:^version-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
+      "matchPackageNames": ["diygod/rsshub"],
+      "versioning": "regex:^chromium-bundled-(?<major>\\d{4})-(?<minor>\\d{2})-(?<patch>\\d{2})$"
     }
   ]
 }
