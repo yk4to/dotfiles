@@ -37,5 +37,24 @@ in {
 
     # Upstream orders only the host after the session, which makes a cycle that drops the host
     systemd.user.services.punktfunk-web.after = ["graphical-session.target"];
+
+    # Same login as Sunshine had
+    age.secrets.punktfunk-password = {
+      file = "${inputs.secrets}/sunshine.age";
+      owner = vars.username;
+      mode = "400";
+    };
+
+    # The console replaces the password with its hash; keeping that line keeps browsers signed in
+    systemd.user.services.punktfunk-web-init.preStart = ''
+      umask 077
+      dir="$HOME/.config/punktfunk"
+      mkdir -p "$dir"
+      {
+        printf "PUNKTFUNK_UI_PASSWORD='%s'\n" "$(cat ${config.age.secrets.punktfunk-password.path})"
+        grep '^PUNKTFUNK_UI_PASSWORD_HASH=' "$dir/web-password" || true
+      } > "$dir/web-password.new"
+      mv "$dir/web-password.new" "$dir/web-password"
+    '';
   };
 }
