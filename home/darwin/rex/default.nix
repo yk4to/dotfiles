@@ -61,6 +61,7 @@ in {
 
   # Codex's sandbox blocks the Rex socket, so `rex` fails inside Codex without this profile.
   programs.codex.settings = {
+    default_permissions = "rex";
     permissions.rex = {
       description = "Workspace access plus the Rex server socket";
       extends = ":workspace";
@@ -73,24 +74,4 @@ in {
     # Without the proxy, an enabled network is unrestricted rather than limited to the socket.
     features.network_proxy.enabled = true;
   };
-
-  # Keep a default the user chose; default_permissions can't be combined with sandbox_mode.
-  home.activation.rexCodexDefaultPermissions = lib.hm.dag.entryAfter ["codexMutableSettings"] (
-    lib.hm.generators.mkImpureConfigMerger {
-      inherit pkgs;
-      format = "toml";
-      empty = "{}";
-      jqOperation = ''
-        if $dynamic | has("default_permissions") or has("sandbox_mode")
-        then $dynamic
-        else $static * $dynamic
-        end
-      '';
-      path = "${config.home.homeDirectory}/.codex/config.toml";
-      staticSettings = (pkgs.formats.toml {}).generate "rex-codex-default-permissions.toml" {
-        default_permissions = "rex";
-      };
-      mode = "600";
-    }
-  );
 }
