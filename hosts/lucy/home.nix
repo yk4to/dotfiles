@@ -19,6 +19,15 @@
         enable = true;
         wallpaper = "checkmate.png";
       };
+      waylift = {
+        enable = true;
+        extraConfig = {
+          # White in converted videos gets this bright; the 1015 that the monitor announces glares.
+          peak = 420;
+          middleGrey = 44;
+          contrast = 25;
+        };
+      };
       gui-apps.enable = true;
     };
   };
