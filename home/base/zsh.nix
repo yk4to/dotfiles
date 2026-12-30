@@ -166,6 +166,15 @@ in {
       ''}
       ${lib.optionalString config.programs.atuin.enable ''
         source ${zshStaticHooks}/atuin.zsh
+
+        # Rex calls preexec itself for the programs it restores; record only entered lines.
+        functions[__atuin_record]=$functions[_atuin_preexec]
+        __atuin_line_entered() { __atuin_entered=1 }
+        add-zsh-hook zshaddhistory __atuin_line_entered
+        _atuin_preexec() {
+          (( __atuin_entered )) && __atuin_record "$@"
+          __atuin_entered=0
+        }
       ''}
 
       __zoxide_list_missing() {
