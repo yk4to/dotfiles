@@ -537,16 +537,16 @@
     "niri-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798511987,
-        "narHash": "sha256-aNyHIbKV14YBg7bmvOhhRqcm9sS8U6t6PifGEjS4q6I=",
+        "lastModified": 1798522947,
+        "narHash": "sha256-RZA5lq2LLzHsIcwiIiWV68LBA7z/C9ML+5ByPKKvEEw=",
         "owner": "yk4to",
         "repo": "niri",
-        "rev": "d5ea1f92b07e2b01d313470ebfb3281600057cd0",
+        "rev": "904d28ec51a0fa2748af2ec94d9b61cd1e4aec56",
         "type": "github"
       },
       "original": {
         "owner": "yk4to",
-        "ref": "feat/virtual-output-v2",
+        "ref": "feat/hdr-subsurface-groups",
         "repo": "niri",
         "type": "github"
       }

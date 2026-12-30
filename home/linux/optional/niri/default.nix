@@ -12,10 +12,18 @@ with lib; let
   cursors = osConfig.catppuccin.cursors;
   displays = hostConfig.displays or [];
   mkNiriDisplayOutput = display: {
-    output = {
-      _args = [display.connector];
-      scale = mylib.display.getScale display;
-    };
+    output =
+      {
+        _args = [display.connector];
+        scale = mylib.display.getScale display;
+      }
+      # niri defaults to the preferred mode, which is only 60 Hz on some monitors.
+      // optionalAttrs (display ? refreshRate) {
+        mode = with display; "${toString resolution.width}x${toString resolution.height}@${toString refreshRate}";
+      }
+      // optionalAttrs (display ? hdr) {
+        hdr._props.mode = display.hdr;
+      };
   };
 
   # Shrinks GTK/Qt windows built around 11pt text to macOS proportions.

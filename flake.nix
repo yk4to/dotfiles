@@ -38,7 +38,7 @@
 
     # niri with extra window rules and virtual outputs (see the fork's README), built with the nixpkgs recipe.
     niri-src = {
-      url = "github:yk4to/niri?ref=feat/virtual-output-v2";
+      url = "github:yk4to/niri?ref=feat/hdr-subsurface-groups";
       flake = false;
     };
 
