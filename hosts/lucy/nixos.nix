@@ -24,7 +24,10 @@
       autoLogin = true;
     };
     nvidia.enable = true;
-    openrgb.enable = true;
+    openrgb = {
+      enable = true;
+      openFirewall = true;
+    };
     pods.enable = true;
     punktfunk.enable = true;
     tailscale.enable = true;
