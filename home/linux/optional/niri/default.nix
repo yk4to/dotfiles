@@ -138,10 +138,19 @@ in {
                   {exclude._props.app-id = ''^dev\.noctalia\.'';}
                 ];
                 scale-factor = toolkitScale;
+                # Keeps web-engine apps' native menus shrunk when their windows aren't.
+                popups.scale-factor = toolkitScale;
               };
             }
             # Must follow the rule above to override its scale-factor.
             {include = "${webEngineRule}";}
+            {
+              window-rule = {
+                match._props.app-id = "^zen-beta$";
+                # Zen's menus are already shrunk by ui.textScaleFactor.
+                popups.scale-factor = 1.0;
+              };
+            }
             {include = "${focusRing}";}
           ]
           # [{ connector = "eDP-1"; resolution = { width = 1920; height = 1080; }; inch = 13.3; is_laptop = true; }] ->
