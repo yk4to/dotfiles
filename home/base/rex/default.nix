@@ -38,7 +38,13 @@ in {
   # NixOS and nix-darwin reset PATH, dropping Rex's REX_BIN_DIR; restore it in login shells too.
   # ref: https://www.superlogical.com/rex/docs/automate/cli#nix
   programs.zsh.profileExtra = lib.mkAfter rexPath;
-  programs.zsh.initContent = lib.mkAfter rexPath;
+  programs.zsh.initContent = lib.mkAfter ''
+    ${rexPath}
+    # Claude Code does not detect Rex's kitty graphics support.
+    if [[ "$TERM_PROGRAM" == rex ]]; then
+      export CLAUDE_CODE_FORCE_TERMINAL_IMAGES=1
+    fi
+  '';
 
   # Rex does not watch the file; reload a running server without starting a new one.
   xdg.configFile."rex/init.lua".onChange = ''
