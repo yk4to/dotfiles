@@ -18,7 +18,7 @@ in {
         niri = prev.niri.overrideAttrs {
           version = "26.04";
           src = inputs.niri-src;
-          cargoHash = "sha256-gfnalA3qI3a9h3PvsxgQLCrzapfjLLkxhTMJpwRh+ro=";
+          cargoHash = "sha256-9Ff/KYsZ+Qk/C5xhEeXM2nHAGQMBhaGDMst8ELIz+n8=";
         };
       })
     ];

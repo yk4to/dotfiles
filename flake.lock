@@ -537,16 +537,16 @@
     "niri-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798511987,
-        "narHash": "sha256-aNyHIbKV14YBg7bmvOhhRqcm9sS8U6t6PifGEjS4q6I=",
+        "lastModified": 1798604048,
+        "narHash": "sha256-8bKOA9eieC0sHEeTLEjBM+a4moFw8ypOS5Oh7O/ddjU=",
         "owner": "yk4to",
         "repo": "niri",
-        "rev": "d5ea1f92b07e2b01d313470ebfb3281600057cd0",
+        "rev": "6a095cf2def07d8c6b55539d623e85f944bee7c9",
         "type": "github"
       },
       "original": {
         "owner": "yk4to",
-        "ref": "feat/virtual-output-v2",
+        "ref": "integration",
         "repo": "niri",
         "type": "github"
       }
@@ -1008,6 +1008,7 @@
         "rex": "rex",
         "secrets": "secrets",
         "symbolic-hotkeys": "symbolic-hotkeys",
+        "waylift": "waylift",
         "zen-browser": "zen-browser"
       }
     },
@@ -1185,6 +1186,26 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "waylift": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798600373,
+        "narHash": "sha256-Pd1KSYzeSVI6Rj4MCk5tSm6w8JUDXkSILFoBMphUR/4=",
+        "owner": "yk4to",
+        "repo": "waylift",
+        "rev": "d3e37d470dd43d022dd4ea6b674e05145ba5eab4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yk4to",
+        "repo": "waylift",
         "type": "github"
       }
     },

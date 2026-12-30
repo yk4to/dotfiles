@@ -38,8 +38,13 @@
 
     # niri with extra window rules and virtual outputs (see the fork's README), built with the nixpkgs recipe.
     niri-src = {
-      url = "github:yk4to/niri?ref=feat/virtual-output-v2";
+      url = "github:yk4to/niri?ref=integration";
       flake = false;
+    };
+
+    waylift = {
+      url = "github:yk4to/waylift";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
 
     # Not following nixpkgs, to hit nix.unom.io.
