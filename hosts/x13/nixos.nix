@@ -15,6 +15,7 @@
       key = "leftalt";
     };
     niri.enable = true;
+    pods.enable = true;
     punktfunk.client.enable = true;
     tailscale.enable = true;
   };

@@ -25,6 +25,7 @@
     };
     nvidia.enable = true;
     openrgb.enable = true;
+    pods.enable = true;
     punktfunk.enable = true;
     tailscale.enable = true;
   };

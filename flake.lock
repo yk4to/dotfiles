@@ -896,6 +896,27 @@
         "type": "github"
       }
     },
+    "pods": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "rust-overlay": "rust-overlay_2"
+      },
+      "locked": {
+        "lastModified": 1798558750,
+        "narHash": "sha256-EiDbFWb1WNO0/P3cVQmM4nDk1Ei4G4kmlXpms7HQr4g=",
+        "owner": "superultrainc",
+        "repo": "pods",
+        "rev": "e5b69bd02974d1a4ff92e80a88312f2d44a918db",
+        "type": "github"
+      },
+      "original": {
+        "owner": "superultrainc",
+        "repo": "pods",
+        "type": "github"
+      }
+    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -941,7 +962,7 @@
         "bun2nix": "bun2nix_2",
         "crane": "crane_2",
         "nixpkgs": "nixpkgs_10",
-        "rust-overlay": "rust-overlay_2"
+        "rust-overlay": "rust-overlay_3"
       },
       "locked": {
         "lastModified": 1796812459,
@@ -1003,6 +1024,7 @@
         "nixvim": "nixvim",
         "noctalia": "noctalia",
         "nur": "nur",
+        "pods": "pods",
         "private-assets": "private-assets",
         "punktfunk": "punktfunk",
         "rex": "rex",
@@ -1034,6 +1056,27 @@
       }
     },
     "rust-overlay_2": {
+      "inputs": {
+        "nixpkgs": [
+          "pods",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796256626,
+        "narHash": "sha256-/L4uvDrichl8boKZs0QaqdlSAeOezITK6Mhj8bAicAE=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "65e6dc6424233dc80372f78d01e284978058c139",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "rust-overlay_3": {
       "inputs": {
         "nixpkgs": [
           "punktfunk",
