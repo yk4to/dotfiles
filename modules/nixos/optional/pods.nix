@@ -20,6 +20,9 @@ in {
       settings.General.Experimental = true;
     };
 
+    # Forwards double and triple presses of the stem to media players.
+    systemd.user.services.mpris-proxy.wantedBy = ["default.target"];
+
     home-manager.users.${vars.username} = {
       imports = [inputs.pods.homeManagerModules.default];
       services.pods.enable = true;
