@@ -118,6 +118,7 @@ in {
                 focus-on-click = false;
                 keep-aspect-ratio = true;
                 remember-floating-position = true;
+                snap-to-corners = true;
                 sticky = true;
                 focus-ring.off = {};
                 border.off = {};
