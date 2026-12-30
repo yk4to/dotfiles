@@ -1008,6 +1008,7 @@
         "rex": "rex",
         "secrets": "secrets",
         "symbolic-hotkeys": "symbolic-hotkeys",
+        "waylift": "waylift",
         "zen-browser": "zen-browser"
       }
     },
@@ -1185,6 +1186,26 @@
       "original": {
         "owner": "numtide",
         "repo": "treefmt-nix",
+        "type": "github"
+      }
+    },
+    "waylift": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798600373,
+        "narHash": "sha256-Pd1KSYzeSVI6Rj4MCk5tSm6w8JUDXkSILFoBMphUR/4=",
+        "owner": "yk4to",
+        "repo": "waylift",
+        "rev": "d3e37d470dd43d022dd4ea6b674e05145ba5eab4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "yk4to",
+        "repo": "waylift",
         "type": "github"
       }
     },

@@ -42,6 +42,11 @@
       flake = false;
     };
 
+    waylift = {
+      url = "github:yk4to/waylift";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Not following nixpkgs, to hit nix.unom.io.
     punktfunk.url = "github:punktfunk/punktfunk/nix-stable";
 
