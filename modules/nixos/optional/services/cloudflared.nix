@@ -29,13 +29,6 @@ in {
       };
     };
 
-    # cloudflared requires a reliable DNS for SRV lookups; avoid system DNS.
-    systemd.services."cloudflared-tunnel-${tunnelId}" = {
-      serviceConfig.Environment = [
-        "TUNNEL_DNS=1.1.1.1"
-      ];
-    };
-
     age.secrets.cloudflared.file = "${inputs.secrets}/cloudflared.age";
   };
 }
