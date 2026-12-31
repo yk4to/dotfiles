@@ -42,7 +42,4 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
-
-  # set hardware clock in local time to prevent Windows clock from going wrong
-  time.hardwareClockInLocalTime = true;
 }
