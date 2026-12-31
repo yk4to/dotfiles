@@ -16,9 +16,9 @@ in {
     nixpkgs.overlays = [
       (_: prev: {
         niri = prev.niri.overrideAttrs {
-          version = "26.04";
+          version = "26.12";
           src = inputs.niri-src;
-          cargoHash = "sha256-9Ff/KYsZ+Qk/C5xhEeXM2nHAGQMBhaGDMst8ELIz+n8=";
+          cargoHash = "sha256-7L+kXQZNVCaB7oClpS9JpPzU7hXutbfN8XQU8uyyrI0=";
         };
       })
     ];
