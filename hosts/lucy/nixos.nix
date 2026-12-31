@@ -56,9 +56,6 @@
 
   services.printing.enable = true;
 
-  # Keep Windows' clock right when dual-booting
-  time.hardwareClockInLocalTime = true;
-
   # Run unpatched dynamic binaries such as VS Code Remote-SSH server.
   programs.nix-ld.enable = true;
 }
