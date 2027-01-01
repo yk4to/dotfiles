@@ -35,7 +35,8 @@ in {
     systemd.timers.renovate-dispatch = {
       wantedBy = ["timers.target"];
       timerConfig = {
-        OnCalendar = "Fri *-*-* 03:00:00 UTC";
+        # ghcr.io often answers 429 at 03:00 UTC.
+        OnCalendar = "Fri *-*-* 04:30:00 UTC";
         Persistent = true;
       };
     };
