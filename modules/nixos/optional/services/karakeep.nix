@@ -66,7 +66,7 @@
 
       chrome = {
         # the entrypoint already sets --no-sandbox and serves CDP on 9222
-        image = "ghcr.io/karakeep-app/karakeep-chrome:159.0.8154.112-r1";
+        image = "ghcr.io/karakeep-app/karakeep-chrome:159.0.8154.112-r2";
         cmd = [
           "--disable-gpu"
           "--disable-dev-shm-usage"
