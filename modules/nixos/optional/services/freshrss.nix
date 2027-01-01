@@ -50,7 +50,7 @@
       };
 
       rsshub = {
-        image = "diygod/rsshub:chromium-bundled-2026-12-28";
+        image = "diygod/rsshub:chromium-bundled-2027-01-01";
         environment = {
           "NODE_ENV" = "production";
           "CACHE_TYPE" = "redis";
