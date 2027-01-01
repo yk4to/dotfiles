@@ -5,7 +5,7 @@
   ...
 }: let
   docker = "${pkgs.docker}/bin/docker";
-  traefikImage = "traefik:v3.6.25";
+  traefikImage = "traefik:v3.8.3";
 in {
   # Declarative https://dokploy.com/install.sh; Dokploy updates itself from its UI afterwards.
   config = lib.mkIf config.optionalModules.nixos.services.enable {
