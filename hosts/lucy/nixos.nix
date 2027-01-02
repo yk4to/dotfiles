@@ -31,6 +31,7 @@
     pods.enable = true;
     punktfunk.enable = true;
     tailscale.enable = true;
+    wakeOnLan.enable = true;
   };
 
   # NOTE: This will be replaced by the secureboot module.
